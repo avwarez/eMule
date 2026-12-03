@@ -218,7 +218,7 @@ void CServerConnect::ConnectionEstablished(CServerSocket *sender)
 			, cserver->GetAddress()
 			, sender->IsObfusicating() ? cserver->GetObfuscationPortTCP() : cserver->GetPort());
 
-		Log(LOG_SUCCESS | LOG_STATUSBAR, strMsg);
+		Log(LOG_SUCCESS | LOG_STATUSBAR, _T("%s"), (LPCTSTR)strMsg);
 		theApp.emuledlg->ShowConnectionState();
 		connectedsocket = sender;
 		StopConnectionTry();

@@ -4372,7 +4372,7 @@ void CPartFile::FlushBuffersExceptionHandler(CFileException *ex)
 	if (thePrefs.IsCheckDiskspaceEnabled() && ex->m_cause == CFileException::diskFull) {
 		CString msg;
 		msg.Format(GetResString(IDS_ERR_OUTOFSPACE), (LPCTSTR)GetFileName());
-		LogError(LOG_STATUSBAR, msg);
+		LogError(LOG_STATUSBAR, _T("%s"), (LPCTSTR)msg);
 		if (theApp.IsRunning() && thePrefs.GetNotifierOnImportantError())
 			theApp.emuledlg->ShowNotifier(msg, TBN_IMPORTANTEVENT);
 
@@ -4389,7 +4389,7 @@ void CPartFile::FlushBuffersExceptionHandler(CFileException *ex)
 		if (ex->m_cause == CFileException::diskFull) {
 			CString msg;
 			msg.Format(GetResString(IDS_ERR_OUTOFSPACE), (LPCTSTR)GetFileName());
-			LogError(LOG_STATUSBAR, msg);
+			LogError(LOG_STATUSBAR, _T("%s"), (LPCTSTR)msg);
 			// may be called during shutdown!
 			if (thePrefs.GetNotifierOnImportantError() && !theApp.IsClosing())
 				theApp.emuledlg->ShowNotifier(msg, TBN_IMPORTANTEVENT);
