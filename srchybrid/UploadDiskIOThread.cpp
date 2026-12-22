@@ -310,7 +310,7 @@ void CUploadDiskIOThread::StartCreateNextBlockPackage(UploadingToClient_Struct *
 			pOverlappedRead->uStartOffset = currentblock->StartOffset;
 			pOverlappedRead->uEndOffset = currentblock->EndOffset;
 			pOverlappedRead->pBuffer = new byte[(size_t)uTogo];
-			pOverlappedRead->dwStart = ::GetTickCount();
+			VERIFY(::QueryUnbiasedInterruptTime(&pOverlappedRead->ullStart));
 
 			if (!::ReadFile(pFile->m_hRead, pOverlappedRead->pBuffer, (DWORD)uTogo, NULL, (LPOVERLAPPED)pOverlappedRead)) {
 				DWORD dwError = ::GetLastError();
@@ -356,7 +356,9 @@ void CUploadDiskIOThread::ReadCompletionRoutine(DWORD dwRead, const OverlappedRe
 	CKnownFile *pKnownFile = pOvRead->pFile;
 	if (m_Run) {
 		// 97p: a disk that is slow to answer, or about to fail, is worth knowing about
-		const DWORD dwTook = ::GetTickCount() - pOvRead->dwStart;
+		ULONGLONG ullNow = 0;
+		VERIFY(::QueryUnbiasedInterruptTime(&ullNow));
+		const DWORD dwTook = (DWORD)((ullNow - pOvRead->ullStart) / 10000);
 		if (dwTook >= SLOW_READ_MS) {
 			theApp.QueueLogLineEx(LOG_WARNING, _T("Upload disk I/O: reading \"%s\" at %I64u-%I64u took %lu ms, %lu bytes read - the disk is slow to answer")
 				, (LPCTSTR)pOvRead->pFile->GetFileName(), pOvRead->uStartOffset, pOvRead->uEndOffset, dwTook, dwRead);

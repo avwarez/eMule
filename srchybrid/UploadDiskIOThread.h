@@ -33,7 +33,7 @@ struct OverlappedRead_Struct
 	uint64					uEndOffset;
 	BYTE					*pBuffer;
 	POSITION				pos;
-	DWORD					dwStart; // 97p: tick when the read was started
+	ULONGLONG				ullStart; // 97p: when the read was started, in 100 ns without the time the PC slept (97zk)
 };
 
 class CUploadDiskIOThread : public CWinThread
