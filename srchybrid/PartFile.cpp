@@ -2202,7 +2202,7 @@ uint32 CPartFile::Process(uint32 factor, UINT icounter)
 				FlushBuffersExceptionHandler(new CFileException(CFileException::OsErrorToException((LONG)dwError), (LONG)dwError, m_hpartfile.GetFilePath()));
 			}
 		}
-	} else if (m_nFileFlushTime && curTick - m_nFileFlushTime >= SEC2MS(31) && m_hWrite != INVALID_HANDLE_VALUE) {
+	} else if (m_nFileFlushTime && (LONG)(curTick - m_nFileFlushTime) >= (LONG)SEC2MS(31) && m_hWrite != INVALID_HANDLE_VALUE) {
 		m_nFileFlushTime = 0;
 		m_uFlushJob = CPartFileWriteThread::StartFlush(this);
 	}
