@@ -245,6 +245,7 @@ public:
 	bool	CanStopFile() const;
 	bool	CanPauseFile() const;
 	bool	CanResumeFile() const;
+	bool	IsPausedOnWriteError() const				{ return m_bPausedOnWriteError; }
 	bool	IsPausingOnPreview() const					{ return m_bPauseOnPreview && IsPreviewableFileType() && CanPauseFile(); }
 
 	void	OpenFile() const;
@@ -413,6 +414,7 @@ private:
 	uint8	m_iDownPriority;
 	bool	m_paused;
 	bool	m_stopped;
+	bool	m_bPausedOnWriteError;	// 97zp: until resumed by hand, see CDownloadQueue::StartNextFile()
 	bool	m_bPauseOnPreview;
 	bool	m_insufficient;
 	bool	m_bCompletionError;

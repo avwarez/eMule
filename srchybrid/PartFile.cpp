@@ -275,6 +275,7 @@ void CPartFile::Init()
 	m_iDownPriority = m_iDownPriority ? PR_HIGH : PR_NORMAL;
 	m_paused = false;
 	m_stopped = false;
+	m_bPausedOnWriteError = false;
 	m_bPauseOnPreview = false;
 	m_insufficient = false;
 	m_bCompletionError = false;
@@ -360,6 +361,7 @@ void CPartFile::AssertValid() const
 	ASSERT(m_iDownPriority == PR_LOW || m_iDownPriority == PR_NORMAL || m_iDownPriority == PR_HIGH);
 	CHECK_BOOL(m_paused);
 	CHECK_BOOL(m_stopped);
+	CHECK_BOOL(m_bPausedOnWriteError);
 	CHECK_BOOL(m_insufficient);
 	CHECK_BOOL(m_bCompletionError);
 	CHECK_BOOL(m_bAICHPartHashsetNeeded);
@@ -957,7 +959,9 @@ EPartFileLoadResult CPartFile::LoadPartFile(LPCTSTR in_directory, LPCTSTR in_fil
 						ASSERT(0);
 					break;
 				default:
-					if (newtag->GetNameID() == 0 && (newtag->GetName()[0] == FT_GAPSTART || newtag->GetName()[0] == FT_GAPEND)) {
+					if (newtag->HasName() && CmpED2KTagName(newtag->GetName(), FT_PAUSEDONWRITEERROR) == 0)
+						m_bPausedOnWriteError = true;
+					else if (newtag->GetNameID() == 0 && (newtag->GetName()[0] == FT_GAPSTART || newtag->GetName()[0] == FT_GAPEND)) {
 						ASSERT(newtag->IsInt64(true));
 						if (newtag->IsInt64(true)) {
 							UINT gapkey = atoi(&newtag->GetName()[1]);
@@ -980,6 +984,9 @@ EPartFileLoadResult CPartFile::LoadPartFile(LPCTSTR in_directory, LPCTSTR in_fil
 			}
 			delete newtag;
 		}
+
+		if (!m_paused)
+			m_bPausedOnWriteError = false; // 97zp: resumed by another version, which kept the tag
 
 		//m_bAICHPartHashsetNeeded = m_FileIdentifier.GetTheoreticalAICHPartHashCount() > 0;
 		if (bHadAICHHashSetTag)
@@ -1241,6 +1248,11 @@ bool CPartFile::SavePartFile(bool bDontOverrideBak)
 			CTag statustag(FT_STATUS, 1);
 			statustag.WriteTagToFile(file);
 			++uTagCount;
+			if (m_bPausedOnWriteError) {
+				CTag errortag(FT_PAUSEDONWRITEERROR, (uint64)1);
+				errortag.WriteTagToFile(file);
+				++uTagCount;
+			}
 		}
 
 		CTag prioritytag(FT_DLPRIORITY, IsAutoDownPriority() ? PR_AUTO : m_iDownPriority);
@@ -3356,6 +3368,7 @@ void CPartFile::ResumeFile(bool resort)
 {
 	if (status == PS_COMPLETE || status == PS_COMPLETING)
 		return;
+	m_bPausedOnWriteError = false;
 	if (status == PS_ERROR && m_bCompletionError) {
 		if (m_gaplist.IsEmpty() && m_BufferedData_list.IsEmpty()) {
 			// file rehashing could probably be avoided, but better be on the safe side.
@@ -4322,6 +4335,7 @@ void CPartFile::PauseDownloadsOnVolume()
 		if (pFile == NULL || pFile->m_paused || pFile->status == PS_ERROR || pFile->status == PS_COMPLETE || pFile->status == PS_COMPLETING)
 			continue;
 		if (pFile == this || GetVolumeOfFolder(pFile->GetTmpPath()).CompareNoCase(strVolume) == 0) {
+			pFile->m_bPausedOnWriteError = true; // 97zp: before the pause, which saves it
 			pFile->PauseFile(false, false);
 			++uPaused;
 		}
@@ -4355,6 +4369,7 @@ bool CPartFile::FlushBeforeFinalHash()
 		, (LPCTSTR)GetFileName(), dwError);
 	m_dwFinalFlushError = dwError;
 	m_paused = m_stopped = true;
+	m_bPausedOnWriteError = true;
 	_SetStatus(PS_ERROR); // 97zd: not SetStatus(), which updates the GUI: this is not the main thread, see PerformFileCompleteEnd()
 	m_bCompletionError = true;
 	SetFileOp(PFOP_NONE);
@@ -4389,6 +4404,7 @@ void CPartFile::FlushBuffersExceptionHandler(CFileException *ex)
 			else
 				PauseFile(true);
 	} else {
+		m_bPausedOnWriteError = true; // 97zp: before the pause below, which saves it
 		if (thePrefs.IsErrorBeepEnabled())
 			Beep(800, 200);
 

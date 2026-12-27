@@ -239,10 +239,12 @@ void CDownloadQueue::StartNextFileIfPrefs(int cat)
 {
 	int i = thePrefs.StartNextFile();
 	if (i)
-		StartNextFile((i > 1 ? cat : -1), (i != 3));
+		StartNextFile((i > 1 ? cat : -1), (i != 3), true);
 }
 
-void CDownloadQueue::StartNextFile(int cat, bool force)
+// 97zp: bAutomatic - not asked for by the user; it passes over the downloads paused by a write error,
+// which are resumed by hand only, as the disk they are on is not to be trusted
+void CDownloadQueue::StartNextFile(int cat, bool force, bool bAutomatic)
 {
 	CPartFile *pfile = NULL;
 
@@ -251,6 +253,7 @@ void CDownloadQueue::StartNextFile(int cat, bool force)
 		for (POSITION pos = filelist.GetHeadPosition(); pos != NULL;) {
 			CPartFile *cur_file = filelist.GetNext(pos);
 			if (cur_file->GetStatus() == PS_PAUSED
+				&& !(bAutomatic && cur_file->IsPausedOnWriteError())
 				&& (cur_file->GetCategory() == (UINT)cat
 					|| (!cat && !thePrefs.GetCategory(0)->filter && cur_file->GetCategory() > 0)
 				   )
@@ -267,7 +270,9 @@ void CDownloadQueue::StartNextFile(int cat, bool force)
 	if (cat == -1 || (pfile == NULL && force))
 		for (POSITION pos = filelist.GetHeadPosition(); pos != NULL;) {
 			CPartFile *cur_file = filelist.GetNext(pos);
-			if (cur_file->GetStatus() == PS_PAUSED && CPartFile::RightFileHasHigherPrio(pfile, cur_file))
+			if (cur_file->GetStatus() == PS_PAUSED
+				&& !(bAutomatic && cur_file->IsPausedOnWriteError())
+				&& CPartFile::RightFileHasHigherPrio(pfile, cur_file))
 				// pick first found matching file, since they are sorted in prio order with most important file first.
 				pfile = cur_file;
 		}

@@ -90,7 +90,7 @@ public:
 	CPartFile* GetFileByKadFileSearchID(uint32 id) const;
 
 	void	StartNextFileIfPrefs(int cat);
-	void	StartNextFile(int cat = -1, bool force = false);
+	void	StartNextFile(int cat = -1, bool force = false, bool bAutomatic = false);
 
 	void	RefilterAllComments();
 

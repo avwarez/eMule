@@ -483,6 +483,7 @@
 #define	FT_ED2K_MEDIA_LENGTH	"length"	// <string> !!!
 #define	FT_ED2K_MEDIA_BITRATE	"bitrate"	// <uint32>
 #define	FT_ED2K_MEDIA_CODEC		"codec"		// <string>
+#define	FT_PAUSEDONWRITEERROR	"PausedOnWriteError"	// <uint32> 97zp: along with FT_STATUS
 #define TAG_NSENT				"# Sent"
 #define TAG_ONIP				"ip"
 #define TAG_ONPORT				"port"
