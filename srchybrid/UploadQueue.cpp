@@ -776,7 +776,11 @@ void CUploadQueue::UpdateMaxClientScore()
 {
 	m_imaxscore = 0;
 	for (POSITION pos = waitinglist.GetHeadPosition(); pos != NULL;) {
-		uint32 score = waitinglist.GetNext(pos)->GetScore(true, false);
+		const CUpDownClient *cur_client = waitinglist.GetNext(pos);
+		// 97zt: this one cannot take a slot (see FindBestClientInQueue()), so no upload has to end for it
+		if (cur_client->HasSentOutOfPartReqs())
+			continue;
+		uint32 score = cur_client->GetScore(true, false);
 		if (score > m_imaxscore)
 			m_imaxscore = score;
 	}
