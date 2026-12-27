@@ -478,6 +478,7 @@ void CClientReqSocket::ProcessPacket(const BYTE *packet, uint32 size, UINT opcod
 					client->SetCommentDirty();
 				client->SetUploadFileID(reqfile);
 				client->SendCommentInfo(reqfile);
+				client->ClearSentOutOfPartReqs(); // 97zs: it does want a slot, see CUploadQueue::FindBestClientInQueue()
 				theApp.uploadqueue->AddClientToQueue(client);
 			} else
 				client->CheckFailedFileIdReqs(packet);

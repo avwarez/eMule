@@ -128,8 +128,8 @@ CUpDownClient* CUploadQueue::FindBestClientInQueue()
 			//OP_OUTOFPARTREQS: giving it a slot back on that connection is what the comment in
 			//SendOutOfPartReqsAndAddToWaitingQueue() warns about, and it does not work - no
 			//block request follows and the slot stays empty until the socket times out. The
-			//flag falls when the connection ends, and from then on this client asks for a slot
-			//the way every other client on this list did.
+			//flag falls when the client asks for a slot itself (OP_STARTUPLOADREQ) or when the
+			//connection ends; from then on it is treated as every other client on this list.
 			if (cur_client->HasSentOutOfPartReqs())
 				continue;
 			uint32 cur_score = cur_client->GetScore(false);
