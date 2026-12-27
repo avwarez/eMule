@@ -1113,7 +1113,6 @@
 #define IDD_META_DATA                   1170
 #define IDS_CONFIRM_FILEDELETE          1170
 #define IDS_OPENFOLDER                  1171
-#define IDS_RUNASUSER                   1172
 #define IDS_DELETE                      1173
 #define IDS_BOOTSTRAP                   1174
 #define IDS_VIAED2KSQ                   1175
@@ -1161,7 +1160,6 @@
 #define IDS_DELETEIPFILTERS             1217
 #define IDS_TOTAL_IPFILTER_LABEL        1218
 #define IDS_TOTAL_IPS_LABEL             1219
-#define IDS_RAU_WARNING                 1220
 #define IDS_APPEND                      1221
 #define IDS_SAVE                        1222
 #define IDS_IP_START                    1223
@@ -1175,8 +1173,6 @@
 #define IDS_RESETLABEL                  1231
 #define IDS_IRC_IGNOREMISCMESSAGE       1232
 #define IDS_KNOWN                       1233
-#define IDS_RAU_RUNNING                 1234
-#define IDS_RAU_FAILED                  1235
 #define IDS_KADCONTACTSREAD             1236
 #define IDS_ERR_KADCONTACTS             1237
 #define IDS_METATAGS                    1238
@@ -1196,15 +1192,6 @@
 #define IDS_INSTALL_SKIN_PKG_ERROR      1252
 #define IDS_NEXT_REASK                  1253
 #define IDS_A4AF_FILES                  1254
-#define IDS_FO_TEMPTCP_S                1255
-#define IDS_FO_TEMPTCP_F                1256
-#define IDS_FO_TEMPUDP_S                1257
-#define IDS_FO_TEMPUDP_F                1258
-#define IDS_FO_PREFBUTTON               1259
-#define IDS_FO_PREF_SUCCCEEDED          1260
-#define IDS_FO_PREF_EXISTED             1261
-#define IDS_FO_PREF_FAILED              1262
-#define IDS_FO_PREF_STARTUP             1263
 #define IDS_LOG_LEVEL                   1264
 #define IDS_NEWMSG                      1266
 #define IDS_PREF_STARTNEXTFILECATONLY   1267
@@ -1382,7 +1369,6 @@
 #define IDS_COLL_ADDINCAT               1438
 #define IDS_VIEWCOLLECTION              1439
 #define IDS_COLL_TEXTFORMAT             1440
-#define IDS_RUNNINGRESTRICTED           1441
 #define IDS_USS_MANUALUPLOADLIMITDETECTED 1442
 #define IDS_USS_STATE_PREPARING         1443
 #define IDS_USS_STATE_WAITING           1444
@@ -1467,14 +1453,10 @@
 #define IDS_UPNPSETUP                   1521
 #define IDS_UPNPFAILED                  1522
 #define IDS_UPNPSUCCESS                 1523
-#define IDS_FO_PREFBUTTON_NEW           1524
-#define IDS_UPNP_NOSERVICE              1525
 #define IDS_DELAYEDBYUPNP               1526
 #define IDS_DELAYEDBYUPNP2              1527
 #define IDS_UPNP                        1528
 #define IDS_UPNPCLOSEONEXIT             1529
-#define IDS_UPNPSKIPWANIP               1530
-#define IDS_UPNPSKIPWANPPP              1531
 #define IDS_SHAREEMULELABEL             1532
 #define IDS_SHAREEMULEMULTI             1533
 #define IDS_SHAREEMULEPUBLIC            1534

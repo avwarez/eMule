@@ -744,8 +744,6 @@ BEGIN
     IDS_RESETLABEL          "تكميل ذاتي (history function)"
     IDS_IRC_IGNOREMISCMESSAGE "تجاهل الرسائل"
     IDS_KNOWN               "معروف"
-    IDS_RAU_RUNNING         "ايمول سغال كمستخدم غير مسموح ""%s"""
-    IDS_RAU_FAILED          "خطا في تضغيل ايمول  كمستخدم غير مسموح ""eMule_Secure"". استمرار الامتياز للمستخدم الحالي (""%s"")."
     IDS_KADCONTACTSREAD     "اقرأ %u اتصال من الملف."
     IDS_ERR_KADCONTACTS     "لا اتصال موجود الرجاء تحميل  nodes.dat ملف."
     IDS_METATAGS            "احصاء الميتا:"
@@ -812,9 +810,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "ايمول قد وجد قانون ل البورت المعين و الذي لايمكن الكتابة فوقه او استبداله . القانون الناقص تم اضافته بنجاح\n  نرجو الانتباه الى انه الجدار الناري و الروتير لم يتعرض لشئ جراء هذا التغيير"
-    IDS_FO_PREF_FAILED      "فشل في اعادة اعاداة الجدار الناري لنظام اكس بي ل البورتات المعينة!"
-    IDS_FO_PREF_STARTUP     "افتح/اغلق بورتات في نظام اكس بي فير وال يبداء/يخرج ايمول"
     IDS_LOG_LEVEL           "المستوى"
     IDS_NEWMSG              "رسالة جديدة من '%s' (IP:%s)"
     IDS_PREF_STARTNEXTFILECATONLY "فقط في نفس الجدول"
@@ -1500,7 +1495,6 @@ BEGIN
     IDS_KADUDPPORTERR       "بورت Kad UDP  تعارض اما مع بورت ايمول او مع خادم ايمول. البورت تم تغييره الى  %u."
     IDS_CONFIRM_FILEDELETE  "هل تريد حذف كل الملفات المختار من جهازك؟"
     IDS_OPENFOLDER          "افتح المجلد"
-    IDS_RUNASUSER           "شغل ايمول بصيغة مستخدم غير مميز"
     IDS_DELETE              "احذف من الديسك"
     IDS_BOOTSTRAP           "بوتستراب"
     IDS_VIAED2KSQ           "خلال  eD2K سيرفر"
@@ -1540,7 +1534,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "هل تريد حذف فلاتر الايبيات المعينة؟"
     IDS_TOTAL_IPFILTER_LABEL "اجمالة فلاتر الايبي:"
     IDS_TOTAL_IPS_LABEL     "اجمالي الايبيات:"
-    IDS_RAU_WARNING         "هذا الخيار سوف يعطي ايمول حماية ثانوية ضد الهجمات و تغرات اذالك نحن نصح باستخدام هذا الخيار.\nعلى اي حال نحن ننصح بقرأة المينوال قبل تفعيله!\n\nالتغييرات سوف تفعل بعد اعادة تشغيل ايمول."
     IDS_APPEND              "أضاف..."
     IDS_SAVE                "احفط"
     IDS_IP_START            "ابدأ"
@@ -1565,12 +1558,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "هذا ملف غير صالح."
     IDS_NEXT_REASK          "السؤال التالي للعميل التالي"
     IDS_A4AF_FILES          "ملفات A4AF"
-    IDS_FO_TEMPTCP_S        "فتح بورت %u (TCP) داخل ويندوز ايكس بي لاجل ايمول"
-    IDS_FO_TEMPTCP_F        "الفشل في فتحل بورت %u (TCP) داخل ويندوز ايكس بي لاجل ايمول"
-    IDS_FO_TEMPUDP_S        "فتح بورت %u (UDP) داخل ويندوز ايكس بي لاجل ايمول"
-    IDS_FO_TEMPUDP_F        "الفشل في فتحل بورت %u (UDP) داخل ويندوز ايكس بي لاجل ايمول"
-    IDS_FO_PREFBUTTON       "افتح هذه البورتات داخل ويندوز ايكس بي"
-    IDS_FO_PREF_SUCCCEEDED  "النجاح في فتح البورتات المختارة داخل وندوز ايكس بي.\nالرجاء الانتباه الى انه الجدار الناري من جهة ثالثة غير مفعلة بهذا الاختيار!"
 END
 
 STRINGTABLE
@@ -1850,7 +1837,6 @@ BEGIN
     IDS_SPLIT_WINDOW        "اقسم النافذة"
     IDS_OPTIONS             "خيارات"
     IDS_ERR_FAILEDTOLOAD    "فشل في تحميل %s: %s "
-    IDS_RUNNINGRESTRICTED   "ايمول يشتغل بتراخيص محددة"
     IDS_ARCHPREV_ATTRIBINFO "صيغ الملف ممكن تحتوي على:\r\n\r\nP\tملف بكلمة مرور محمية\r\nD\tمجلد\r\nC\tComment\r\nLx\tمقارنة المستوياتl x\r\nM\tداتا مضغوطة غير مكملة التحميل الى الان\r\n<\tالملف اكمل من نسخة قديمة\r\n>\tالملف يكمل يكمل في نسخة قادمة\r\n"
     IDS_CONTENT_INFO        "محتوى"
 END
@@ -1887,14 +1873,10 @@ BEGIN
     IDS_UPNPSETUP           "تنصيب البورتات مع UPnP..."
     IDS_UPNPFAILED          "UPnP فضل في تنصيب البورتات, الرجاء تفعيل هذه البروتات يدويا اذا لزم!"
     IDS_UPNPSUCCESS         "UPnP نجح في تنصيب البروتات %u (TCP) و %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "افتح بورتات في WinXP SP1 الجدار الناري"
-    IDS_UPNP_NOSERVICE      "UPnP Device Host service لا يشتغل, اقفز تنصيب UPnP"
     IDS_DELAYEDBYUPNP       "الاتصال بالشبكة تأخر, لان UPnP في طور اعداد البروتات"
     IDS_DELAYEDBYUPNP2      "الرجاء الانتظار بعض الدقائق, ايمول سوف يتصل بعد انتهاء UPnP."
     IDS_UPNP                "يو بي ان بي"
     IDS_UPNPCLOSEONEXIT     "احذف UPnP بورت في المرة القادمة"
-    IDS_UPNPSKIPWANIP       "اقفز WAN IP تنصيب"
-    IDS_UPNPSKIPWANPPP      "اقفز WAN PPP تنصيب"
     IDS_SHAREEMULELABEL     "اشترك ايمول مع اجهزة اخرى"
     IDS_SHAREEMULEMULTI     "كل مستخدم له نفس الاعدادات و نفس التحميلات"
     IDS_SHAREEMULEPUBLIC    "الكل لديهم نفس الاعدادات و التحميلات"

@@ -1440,7 +1440,6 @@ BEGIN
     IDS_KADUDPPORTERR       "El port UDP del Kad entra en conflicte o bé amb el port ampliat de l'eMule o bé amb el del servidor UDP de l'eMule. El port s'ha canviat a %u."
     IDS_CONFIRM_FILEDELETE  "Realment voleu suprimir tots els fitxers seleccionats del disc?"
     IDS_OPENFOLDER          "Obri la carpeta"
-    IDS_RUNASUSER           "Inicia l'eMule com a usuari amb permisos limitats "
     IDS_DELETE              "Suprimeix del disc"
     IDS_BOOTSTRAP           "Arrencada"
     IDS_VIAED2KSQ           "a través de servidor/cua eD2K"
@@ -1480,7 +1479,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Realment voleu suprimir els fitxers de filtre seleccionats?"
     IDS_TOTAL_IPFILTER_LABEL "Total filtres IP:"
     IDS_TOTAL_IPS_LABEL     "Total IPs:"//.
-    IDS_RAU_WARNING         "Este paràmetre permetrà que l'eMule siga més segur en front d'atacs i trampes, de manera que en recomanem l'ús.\nTanmateix, es recomana llegir el manual abans d'habilitar-la.\n\nEls canvis seran efectius quan torneu a iniciar l'eMule."
     IDS_APPEND              "Afig..."
     IDS_SAVE                "Alça"
     IDS_IP_START            "Comença"
@@ -1498,8 +1496,6 @@ BEGIN
     IDS_RESETLABEL          "Compleció automàtica (funció història)"
     IDS_IRC_IGNOREMISCMESSAGE "Ignora missatges diversos d'informació"
     IDS_KNOWN               "Coneguts"
-    IDS_RAU_RUNNING         "l'eMule s'està executant com a l'usuari sense privilegis «%s»"
-    IDS_RAU_FAILED          "S'ha produït una fallada en iniciar l'eMule com a usuari sense privilegis «eMule_Secure». Es mantindran els privilegis de l'usuari actual («%s»)."
     IDS_KADCONTACTSREAD     "Llig %u contactes del fitxer."
     IDS_ERR_KADCONTACTS     "No es troben contactes. Hauríeu de tornar a iniciar o bé baixar el fitxer nodes.dat"
 END
@@ -1529,15 +1525,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_TEMPTCP_S        "S'ha obert el port %u (TCP) al tallafocs intern del Windows XP per a esta sessió de l'eMule"
-    IDS_FO_TEMPTCP_F        "No s'ha pogut obrir el port %u (TCP) al tallafocs intern del Windows XP per a esta sessió de l'eMule"
-    IDS_FO_TEMPUDP_S        "S'ha obert el port %u (UDP) al tallafocs intern del Windows XP per a esta sessió de l'eMule"
-    IDS_FO_TEMPUDP_F        "No s'ha pogut obrir el port %u (UDP) al tallafocs intern del Windows XP per a esta sessió de l'eMule"
-    IDS_FO_PREFBUTTON       "Obri estos ports al tallafocs intern del Windows XP"
-    IDS_FO_PREF_SUCCCEEDED  "Els ports seleccionats al tallafocs intern de Windows XP s'han obert amb èxit.\nTingueu en compte que això no afecta als tallafocs aliens ni als encaminadors (routers)."
-    IDS_FO_PREF_EXISTED     "L'eMule ha detectat regles existents per als ports seleccionats, les quals no han estat sobreescrites ni reemplaçades. Les regles que hi falten s'han afegit amb èxit.\nTingueu en compte que això no afecta als tallafocs aliens ni als encaminadors (routers)."
-    IDS_FO_PREF_FAILED      "No s'ha pogut configurar el tallafocs intern del Windows XP per als ports seleccionats."
-    IDS_FO_PREF_STARTUP     "Obri/tanca els ports al tallafocs del Windows XP quan l'eMule s'inici/isca"
     IDS_LOG_LEVEL           "Nivell de registre"
     IDS_SOURCESWAPBLOCKED   "S'ha blocat l'intercanvi"
     IDS_A4AF_CHECK_THIS_NOW "Comprova esta font ara (depuració)"
@@ -1858,7 +1845,6 @@ BEGIN
     IDS_WEB_REMOTE_LINK_NOT_ADDED "No s'ha afegit l'enllaç. La contrasenya és incorrecta."
     IDS_OPTIONS             "Opcions"
     IDS_ERR_FAILEDTOLOAD    "S'ha produït un error en carregar %s: %s "
-    IDS_RUNNINGRESTRICTED   "L'eMule s'està executant amb privilegis reduïts"
     IDS_SEARCHPARAMS        "Paràmetres de cerca"
     IDS_METATAGS            "Comptador de metaetiquetes:"
     IDS_FILEFORMAT          "Format"//.
@@ -1899,14 +1885,10 @@ BEGIN
     IDS_UPNPSETUP           "S'està intentant configurar les redireccions de ports amb UPnP..."
     IDS_UPNPFAILED          "L'UPnP no ha pogut configurar les redireccions de ports, torneu a dirigir estos ports manualment si cal."
     IDS_UPNPSUCCESS         "L'UPnP ha configurat amb èxit les redireccions pels ports %u (TCP) i %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Obri els ports en el tallafocs del Windows XP SP1."
-    IDS_UPNP_NOSERVICE      "El servici d'hoste del dispositiu UPnP no s'està executant; s'ometrà la configuració de l'UPnP"
     IDS_DELAYEDBYUPNP       "La connexió a la xarxa s'ha endarreritdegut al fet que l'UPnP encara està ocupat configurant les redireccions dels ports."
     IDS_DELAYEDBYUPNP2      "Espereu-vos uns segons, l'eMule es connectarà així que l'UPnP haja acabat."
     IDS_UPNP                "UPnP"//.
     IDS_UPNPCLOSEONEXIT     "Suprimeix les redireccions de ports UPnP quan surtis"
-    IDS_UPNPSKIPWANIP       "No configuris la IP de la WAN"
-    IDS_UPNPSKIPWANPPP      "No configuris el PPP de la WAN"
     IDS_SHAREEMULELABEL     "Compartició de l'eMule amb altres usuaris"
     IDS_SHAREEMULEMULTI     "Cada usuari té la seua pròpia configuració i baixades"
     IDS_SHAREEMULEPUBLIC    "Tothom té la mateixa configuració i baixades"

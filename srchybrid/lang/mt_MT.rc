@@ -744,8 +744,6 @@ BEGIN
     IDS_RESETLABEL          "'Auto completion' (funzjoni tal-'history')"
     IDS_IRC_IGNOREMISCMESSAGE "Injorja messaġġi ġenerali"
     IDS_KNOWN               "Magħruf"
-    IDS_RAU_RUNNING         "L-eMule qed jiġi użat minn user mhux awtorizzat ""%s"""
-    IDS_RAU_FAILED          "Ma rnexxilniex nillowdjaw l-eMule minn user mhux awtorizzat. ""eMule_Secure"". Se nħallu il-privileġġi tal-user kurrenti (""%s"")."
     IDS_KADCONTACTSREAD     "Inqraw %u kuntatti mill-file."
     IDS_ERR_KADCONTACTS     "Ma nstabu l-ebda kuntatti. Jekk jogħġbok agħmel 'bootstrap', jew iddawnlowdja il-file nodes.dat."
     IDS_METATAGS            "Ammont ta' 'Meta Tags':"
@@ -812,9 +810,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMule sab regoli eżistenti għal dawn il-ports, li ma kinux sostitwiti. Ir-regoli neqsin kienu miżjuda mingħajr problemi.\nJekk jogħġbok innota li ċertu 'desktopfirewalls' u 'routers' ma jiġux affetwati!"
-    IDS_FO_PREF_FAILED      "Il-firewall intern tal-WinXP ma setax jiġi issetjat fuq dawn il-ports!"
-    IDS_FO_PREF_STARTUP     "Iftaħ/agħlaq il-ports fuq il-firewall tal-WinXP meta niftaħ/nagħlaq l-eMule"
     IDS_LOG_LEVEL           "Il-livell tal-Log"
     IDS_NEWMSG              "Messaġġ ġdid mingħand '%s' (IP:%s)"
     IDS_PREF_STARTNEXTFILECATONLY "Fl-istess kategorija biss"
@@ -1519,7 +1514,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Il-UDP port tal-Kad qed joħloq kunflitt jew ma' l-Ext UDP port tal-eMule jew mal-UDP port tas-Server ta' l-eMule. Il-port inbidel għal %u."
     IDS_CONFIRM_FILEDELETE  "Żgur li trid tħassar il-files magħżulin minn fuq id-disk?"
     IDS_OPENFOLDER          "Iftah id-direttorju"
-    IDS_RUNASUSER           "Uża l-eMule bħala user mhux privileġġjat"
     IDS_DELETE              "Ħassar mid-disk"
     IDS_BOOTSTRAP           "Bootstrap"
     IDS_VIAED2KSQ           "permezz ta' server tal-eD2K"
@@ -1559,7 +1553,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Żgur li trid tħassar l-IP filters?"
     IDS_TOTAL_IPFILTER_LABEL "Total ta' IP filters:"
     IDS_TOTAL_IPS_LABEL     "Total ta' IPs:"
-    IDS_RAU_WARNING         "Din l-għażla tagħti l-eMule sigurata addizzjonali kontra attakkti u abbużi u ninkoraġġuk tixgħal din l-għażla.\nBarra minn hekk, huwa rrakomandat li taqra l-istruzzjonijiet qabel tattivaha!\n\nIt-tibdiliet jiġu affetwati wara li terġa tixgħal l-eMule."
     IDS_APPEND              "Appendja..."
     IDS_SAVE                "Issejvja"
     IDS_IP_START            "Ibda"
@@ -1584,12 +1577,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Din mhix eMule Skin valida."
     IDS_NEXT_REASK          "Ir-reask li jmiss"
     IDS_A4AF_FILES          "Il-files A4AF"
-    IDS_FO_TEMPTCP_S        "Il-port %u (TCP) ġie miftuh fil-firewall intern tal-WinXP għal din is-sessjoni tal-eMule"
-    IDS_FO_TEMPTCP_F        "Il-port %u (TCP) ma jistax jiġi miftuh fil-firewall intern tal-WinXP għal din is-sessjoni tal-eMule"
-    IDS_FO_TEMPUDP_S        "Il-port %u (UDP) ġie miftuh fil-firewall intern tal-WinXP għal din is-sessjoni tal-eMule"
-    IDS_FO_TEMPUDP_F        "Il-port %u (UDP) ma jistax jiġi miftuh fil-firewall intern tal-WinXP għal din is-sessjoni tal-eMule"
-    IDS_FO_PREFBUTTON       "Iftaħ dawn il-ports fil-firewall intern tal-WinXP"
-    IDS_FO_PREF_SUCCCEEDED  "Il-ports magħżulin infetħu mingħajr problemi fil-firewall intern tal-WinXP.\nJekk jogħġbok ħu ħsieb li firewalls oħra u routers ma jiġux affetwati b'dan!"
 END
 
 STRINGTABLE
@@ -1778,7 +1765,6 @@ BEGIN
     IDS_COLL_ADDINCAT       "Żid downloads ġodda f'kollezzjoni"
     IDS_VIEWCOLLECTION      "Ara l-kollezzjoni"
     IDS_COLL_TEXTFORMAT     "Issejvja l-kollezzjoni f'sempliċi text format"
-    IDS_RUNNINGRESTRICTED   "L-eMule qed jaħdem bi privileġġi mnaqqsa"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "UploadSpeedSense: Upload limit miżjud fil-preferenzi. Is-60 sekonda li ġejjin se jkunu 'reaction mode' b'veloċita għolja."
     IDS_USS_STATE_PREPARING "Preparamenti..."
@@ -1886,14 +1872,10 @@ BEGIN
     IDS_UPNPSETUP           "Trying to setup port forwardings with UPnP..."
     IDS_UPNPFAILED          "UPnP failed to setup port forwardings, please forward those ports manually if necessary!"
     IDS_UPNPSUCCESS         "UPnP successfully set up forwardings for ports %u (TCP) and %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Open ports on WinXP SP1 firewall"
-    IDS_UPNP_NOSERVICE      "UPnP Device Host service is not running, skipping UPnP setup"
     IDS_DELAYEDBYUPNP       "Connecting to the network is delayed, because UPnP is still busy configuring the port forwardings."
     IDS_DELAYEDBYUPNP2      "Please wait some seconds, eMule will connect as soon as UPnP finished."
     IDS_UPNP                "UPnP"
     IDS_UPNPCLOSEONEXIT     "Remove UPnP port forwardings on exit"
-    IDS_UPNPSKIPWANIP       "Skip WAN IP setup"
-    IDS_UPNPSKIPWANPPP      "Skip WAN PPP setup"
     IDS_SHAREEMULELABEL     "Sharing eMule with other computer users"
     IDS_SHAREEMULEMULTI     "Each user has its own configuration and downloads"
     IDS_SHAREEMULEPUBLIC    "Everyone has the same configuration and downloads"

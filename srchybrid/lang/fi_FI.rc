@@ -767,7 +767,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Haluatko varmasti poistaa valitut IP-suodattimet?"
     IDS_TOTAL_IPFILTER_LABEL "IP-suodattimia:"
     IDS_TOTAL_IPS_LABEL     "IP-osoitteita:"
-    IDS_RAU_WARNING         "Tämä asetus lisää eMulen käytön turvallisuutta. Se estää koneen hyväksikäytön ylimääräisillä oikeuksilla eMulen mahdollisten tietoturva-aukkojen kautta.\nSuosittelemme käyttämään tätä asetusta, mutta ohjeiden lukeminen ennen käyttöä on suositeltavaa.\n\nMuutokset tulevat voimaan uudelleenkäynnistyksen jälkeen."
     IDS_APPEND              "Lisää..."
     IDS_SAVE                "Tallenna"
     IDS_IP_START            "Alku"
@@ -785,8 +784,6 @@ STRINGTABLE
 BEGIN
     IDS_IRC_IGNOREMISCMESSAGE "Suodata muut viestit"
     IDS_KNOWN               "Tunnettu"
-    IDS_RAU_RUNNING         "Käytän käyttäjänä ""%s"" tunnusta"
-    IDS_RAU_FAILED          "En pystynyt käyttämään tunnusta ""eMule_Secure"". Nykyinen tunnus (""%s"") jää voimaan."
     IDS_KADCONTACTSREAD     "Luin %u yhteystietoa tiedostosta."
     IDS_ERR_KADCONTACTS     "En löytänyt yhteystietoja. Bootstrappaa tai lataa tiedosto nodes.dat."
     IDS_METATAGS            "Metatietojen lukumäärä:"
@@ -891,15 +888,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Tämä ei ole kelvollinen eMule-ulkoasupaketti."
     IDS_NEXT_REASK          "Kysy seuraavaksi tältä käyttäjältä"
     IDS_A4AF_FILES          "A4AF-tiedostot"
-    IDS_FO_TEMPTCP_S        "Avasin portin %u (TCP) WinXP:n palomuurista tämä session ajaksi"
-    IDS_FO_TEMPTCP_F        "En kyennyt avaamaan porttia %u (TCP) a WinXP:n palomuurista"
-    IDS_FO_TEMPUDP_S        "Avasin portin %u (UDP) WinXP:n palomuurista tämä session ajaksi"
-    IDS_FO_TEMPUDP_F        "En kyennyt avaamaan porttia %u (UDP)  WinXP:n palomuurista"
-    IDS_FO_PREFBUTTON       "Avaa nämä portit WinXP:n palomuurista"
-    IDS_FO_PREF_SUCCCEEDED  "Avasin valitut portit WinXP:n palomuurista.\nMuista, että tämä ei vaikuta muihin palomuureihin tai reitittimiin!"
-    IDS_FO_PREF_EXISTED     "eMule havaitsi olemassa olevia sääntöjä valituille porteille, joita ei korvattu. Puuttuvat säännöt lisättiin onnistuneesti.\nMuista, että tämä ei vaikuta muihin palomuureihin tai reitittimiin!"
-    IDS_FO_PREF_FAILED      "WinXP:n sisäänrakennetun palomuurin säätö valituille porteille epäonnistui!"
-    IDS_FO_PREF_STARTUP     "Avaa ja sulje portit WinXP-palomuurista kun eMule käynnistetään tai sammutetaan"
 END
 
 STRINGTABLE
@@ -1576,7 +1564,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Kademlian UDP-portti on sama kuin eMulen laajennetun protokollan UDP-portti tai eMulen palvelin UDP-portti. Vaihdoin portin ja se on nyt %u."
     IDS_CONFIRM_FILEDELETE  "Haluatko varmasti poistaa kaikki valitut tiedostot levyltä?"
     IDS_OPENFOLDER          "Avaa hakemisto"
-    IDS_RUNASUSER           "Suorita eMule turvallisena käyttäjänä"
     IDS_DELETE              "Poista levyltä"
     IDS_BOOTSTRAP           "Bootstrap" //!
     IDS_VIAED2KSQ           "eD2K-palvelimen tai jonon kautta"
@@ -1751,7 +1738,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_COLL_TEXTFORMAT     "Tallenna kokoelma tekstimuodossa"
-    IDS_RUNNINGRESTRICTED   "eMule on käynnissä rajoitetuilla oikeuksilla"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "Lähetysnopeuden tunnustelu: Olen havainnut kohotetun lähetysrajan ohjelman asetuksissa.  Siirryn nopeaan reagointiin 60 sekunniksi."
     IDS_USS_STATE_PREPARING "Valmistaudun..."
@@ -1862,14 +1848,10 @@ BEGIN
     IDS_UPNPSETUP           "Yritetään asettaa portit käyttäen uPnP:tä..."
     IDS_UPNPFAILED          "En pystynyt asettamaan portteja uPnP:n avulla, ole hyvä ja salli porttien liikenne manuaalisesti jos tarpeen!"
     IDS_UPNPSUCCESS         "UPnP on avannut portit %u (TCP) ja %u (UDP) onnistuneesti"
-    IDS_FO_PREFBUTTON_NEW   "Avaa portit WinXP SP1 :n palomuurissa"
-    IDS_UPNP_NOSERVICE      "UPnP -palvelu ei ole käynnissä, ohitetaan uPnP:n käyttö."
     IDS_DELAYEDBYUPNP       "Yhteydenmuodostus verkkoon on viivästynyt, koska uPnP avaa yhä portteja..."
     IDS_DELAYEDBYUPNP2      "Ole hyvä ja odota hetkinen, eMule avaa yhteyden heti kun uPnP on päättänyt työnsä"
     IDS_UPNP                "UPnP" //!
     IDS_UPNPCLOSEONEXIT     "Poista uPnP:n avaamat portit ohjelmasta poistuttaessa"
-    IDS_UPNPSKIPWANIP       "Ohita WAN IP -asetukset"
-    IDS_UPNPSKIPWANPPP      "Ohita WAN PPP -asetukset"
     IDS_SHAREEMULELABEL     "eMule tietokoneessa, jossa on useampia käyttäjätilejä"
     IDS_SHAREEMULEMULTI     "Jokaisella käyttäjällä on omat asennukset ja lataukset"
     IDS_SHAREEMULEPUBLIC    "Kaikilla käyttäjillä on samat asennukset ja lataukset"

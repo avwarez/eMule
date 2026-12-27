@@ -745,8 +745,6 @@ BEGIN
     IDS_RESETLABEL          "Tự động hoàn tất (chức năng lược sử)"
     IDS_IRC_IGNOREMISCMESSAGE "Bỏ qua Thông điệp Linh tinh"
     IDS_KNOWN               "Đã biết"
-    IDS_RAU_RUNNING         "eMule đang chạy bằng người dùng không có quyền ""%s"""
-    IDS_RAU_FAILED          "Không thể chạy eMule bằng người dùng không có quyền ""eMule_Secure"". Đang giữ quyền của người dùng hiện tại (""%s"")."
     IDS_KADCONTACTSREAD     "Đã đọc được %u nút từ tập tin."
     IDS_ERR_KADCONTACTS     "Không có nút nào được tìm thấy, vui lòng bootstrap, hoặc tải một tập tin nodes.dat."
     IDS_METATAGS            "Tổng các Thẻ Meta:"
@@ -813,9 +811,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMule phát hiện đã có quy tắc cho cổng này, không thể đè lên hay thay thế. Quy tắc thất lạc này đã được thêm vào thành công.\nTường lửa và bộ định tuyến không bị ảnh hưởng bởi điều này!"
-    IDS_FO_PREF_FAILED      "Không thể cấu hình tường lửa WinXP cho các cổng được chọn!"
-    IDS_FO_PREF_STARTUP     "Mở/đóng cổng trên tường lửa WinXP khi mở/tắt eMule"
     IDS_LOG_LEVEL           "Mức Bản ghi"
     IDS_NEWMSG              "Tin nhắn mới từ '%s' (IP:%s)"
     IDS_PREF_STARTNEXTFILECATONLY "Chỉ các Tập tin cùng Danh mục"
@@ -1520,7 +1515,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Cổng UDP cho Kad xung đột với cổng Ext UDP của eMule hay cổng UDP máy chủ của eMule. Cổng được đổi sang %u."
     IDS_CONFIRM_FILEDELETE  "Bạn có chắc xóa tất cả các tập tin đã chọn trên dĩa không?"
     IDS_OPENFOLDER          "Mở Thư mục"
-    IDS_RUNASUSER           "Chạy eMule bằng người dùng không có quyền."
     IDS_DELETE              "Xóa trên Đĩa"
     IDS_BOOTSTRAP           "Bootstrap" //!
     IDS_VIAED2KSQ           "thông qua Máy chủ eD2K"
@@ -1560,7 +1554,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Bạn có thực sự muốn xóa những IP bị lọc đã chọn không?"
     IDS_TOTAL_IPFILTER_LABEL "Tổng IP bị lọc:"
     IDS_TOTAL_IPS_LABEL     "Tổng IP:"
-    IDS_RAU_WARNING         "Thiết lập này sẽ tăng tính bảo mật cho eMule chống lại tấn công và khai thác. Chúng tôi khuyến khích dùng chức năng này.\nTuy nhiên, cần đọc kỹ tài liệu hướng dẩn trước khi kích hoạt!\n\nCác thay đổi sẽ có hiệu lực sau khi khởi động lại eMule."
     IDS_APPEND              "Nối vào..."
     IDS_SAVE                "Lưu"
     IDS_IP_START            "Bắt đầu"
@@ -1585,12 +1578,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Đây không phải là tập tin gói Giao diện eMule hợp lệ."
     IDS_NEXT_REASK          "Các yêu cầu lại tiếp theo"
     IDS_A4AF_FILES          "tập tin A4AF"
-    IDS_FO_TEMPTCP_S        "Đã mở cổng %u (TCP) trong hệ thống tường lửa WinXP cho phiên eMule này"
-    IDS_FO_TEMPTCP_F        "Không thể mở cổng %u (TCP) trong hệ thống tường lửa WinXP cho phiên eMule này"
-    IDS_FO_TEMPUDP_S        "Đã mở cổng %u (UDP) trong hệ thống tường lửa WinXP cho phiên eMule này"
-    IDS_FO_TEMPUDP_F        "Không thể mở cổng %u (UDP) trong hệ thống tường lửa WinXP cho phiên eMule này"
-    IDS_FO_PREFBUTTON       "Mở các cổng này trong Hệ thống tường lửa WinXP"
-    IDS_FO_PREF_SUCCCEEDED  "Thành công mở các cổng đã chọn trong hệ thống tường lửa WinXP.\nCác hệ thống tường lửa và bộ định tuyến khác không bị ảnh hưởng!"
 END
 
 STRINGTABLE
@@ -1779,7 +1766,6 @@ BEGIN
     IDS_COLL_ADDINCAT       "Thêm Tác vụ mới vào một Danh mục sưu tập"
     IDS_VIEWCOLLECTION      "Xem Bộ sưu tập"
     IDS_COLL_TEXTFORMAT     "Lưu bộ sưu tập ở định dạng văn bản đơn giản"
-    IDS_RUNNINGRESTRICTED   "eMule đang chạy với quyền hạn chế"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "ĐoánTốcĐộTảiLên: Phát hiện đã nâng giới hạn tải lên trong Tùy Chọn. Chuyển sang chế độ phản ứng nhanh trong 60 giây."
     IDS_USS_STATE_PREPARING "Đang chuẩn bị..."
@@ -1890,14 +1876,10 @@ BEGIN
     IDS_UPNPSETUP           "Cố gắng thiết lập cổng chuyển tiếp với UPnP..."
     IDS_UPNPFAILED          "UPnP không thể thiết lập cổng chuyển tiếp, vui lòng tự chuyển tiếp các cổng này nếu cần!"
     IDS_UPNPSUCCESS         "UPnP đã thiết lập cổng chuyển tiếp thành công cho các cổng %u (TCP) và %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Mở các cổng trên tường lửa WinXP SP1"
-    IDS_UPNP_NOSERVICE      "Dịch vụ - UPnP Device Host - không chạy, bỏ qua thiết lập UPnP"
     IDS_DELAYEDBYUPNP       "Kết nối bị hoãn lại, vì UPnP đang thiết lập cổng chuyển tiếp."
     IDS_DELAYEDBYUPNP2      "Vui lòng đợi, eMule sẽ kết nối ngay khi UPnP hoàn tất."
     IDS_UPNP                "UPnP" //!
     IDS_UPNPCLOSEONEXIT     "Loại bỏ cổng chuyển tiếp UPnP khi thoát"
-    IDS_UPNPSKIPWANIP       "Bỏ qua thiết lập WAN IP"
-    IDS_UPNPSKIPWANPPP      "Bỏ qua thiết lập WAN PPP"
 	IDS_SHAREEMULELABEL     "Chia sẻ eMule với các người dùng khác"
 	IDS_SHAREEMULEMULTI     "Mỗi người dùng có tập tin cấu hình và tải xuống riêng"
 	IDS_SHAREEMULEPUBLIC    "Mọi người có cùng tập tin cấu hình và tải xuống"

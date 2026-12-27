@@ -770,7 +770,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Вы уверены, что хотите удалить выделенные IP фильтры?"
     IDS_TOTAL_IPFILTER_LABEL "Всего IP фильтров:"
     IDS_TOTAL_IPS_LABEL     "Всего IP:"
-    IDS_RAU_WARNING         "Эта функция даст eMule дополнительную защиту против нападений и её использование рекомендуется. \nОднако, настоятельно рекомендуется ознакомиться с руководством! \n\nИзменения вступят в силу после перезапуска eMule."
     IDS_APPEND              "Приложить..."
     IDS_SAVE                "Сохранить"
     IDS_IP_START            "Начало"
@@ -788,8 +787,6 @@ STRINGTABLE
 BEGIN
     IDS_IRC_IGNOREMISCMESSAGE "Игнорировать различные информ. сообщения"
     IDS_KNOWN               "Известные"
-    IDS_RAU_RUNNING         "eMule запущен без привилегий администратора ""%s"""
-    IDS_RAU_FAILED          "Не удалось запустить eMule без привилегий администратора ""eMule_Secure"". Использование привилегий текущего пользователя (""%s"")."
     IDS_KADCONTACTSREAD     "Чтение %u контактов из файла."
     IDS_ERR_KADCONTACTS     "Контакты не найдены. Пожалуйста, запустите Самонастройку или загрузите файл nodes.dat."
     IDS_METATAGS            "Кол-во мета тегов:"
@@ -895,15 +892,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Это неправильный пакет оформлений для eMule."
     IDS_NEXT_REASK          "Следующий запрос"
     IDS_A4AF_FILES          "Файлы ЗДФ"
-    IDS_FO_TEMPTCP_S        "Открыт порт %u (TCP) в файрволе WinXP для данной сессии eMule"
-    IDS_FO_TEMPTCP_F        "Не удалось открыть порт %u (TCP) в файрволе WinXP для данной сессии eMule"
-    IDS_FO_TEMPUDP_S        "Открыт порт %u (UDP) в файрволе WinXP для данной сессии eMule"
-    IDS_FO_TEMPUDP_F        "Не удалось открыть порт %u (UDP) в файрволе WinXP для данной сессии eMule"
-    IDS_FO_PREFBUTTON       "Открыть эти порты в файрволе WinXP"
-    IDS_FO_PREF_SUCCCEEDED  "Открытие портов во встроенном файрволе WinXP прошло успешно.\nПожалуйста, обратите внимание, что это не затрагивает другие файрволы и роутеры!"
-    IDS_FO_PREF_EXISTED     "eMule определил наличие правил, которые не были заменены или переписаны для выбранных портов. Недостающие правила успешно добавлены.\nПожалуйста, обратите внимание, что это не затрагивает другие файрволы и роутеры!"
-    IDS_FO_PREF_FAILED      "Не удалось настроить встроенный файрвол WinXP для выбранных портов!"
-    IDS_FO_PREF_STARTUP     "Открыть/Закрыть порты в файрволе WinXP при вкл./выкл. eMule"
 END
 
 STRINGTABLE
@@ -1601,7 +1589,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Kad UDP порт конфликтует с eMule UDP портом расширений или же с eMule UDP портом сервера. Порт сменён на %u."
     IDS_CONFIRM_FILEDELETE  "Вы действительно хотите удалить все выделенные файлы с диска?"
     IDS_OPENFOLDER          "Открыть папку"
-    IDS_RUNASUSER           "Запускать eMule без привилегий администратора"
     IDS_DELETE              "Удалить с диска"
     IDS_BOOTSTRAP           "Самонастройка"
     IDS_VIAED2KSQ           "через eD2K сервер"
@@ -1776,7 +1763,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_COLL_TEXTFORMAT     "Сохранить коллекцию в простом текстовом формате"
-    IDS_RUNNINGRESTRICTED   "eMule работает с меньшими привилегиями"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "Умная отдача: Обнаружено увеличение скорости отдачи в настройках. Переход в режим быстрого реагирования на 60 секунд."
     IDS_USS_STATE_PREPARING "Подготовка..."
@@ -1887,14 +1873,10 @@ BEGIN
     IDS_UPNPSETUP           "Попытка UPnP настроить перенаправление портов..."
     IDS_UPNPFAILED          "UPnP не удалось перенаправление. Пожалуйста, перенаправьте порты вручную!"
     IDS_UPNPSUCCESS         "UPnP успешно настроил перенаправление портов %u (TCP) и %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Открыть порты в файрволе WinXP SP1"
-    IDS_UPNP_NOSERVICE      "Сервис UPnP Device Host не запущен, UPnP настройка пропускается"
     IDS_DELAYEDBYUPNP       "Соединение с сетью приостановлено, потому что UPnP по-прежнему занят настройкой перенаправления портов."
     IDS_DELAYEDBYUPNP2      "Пожалуйста, подождите несколько секунд. eMule соединится, как только закончит UPnP."
 //    IDS_UPNP                "UPnP"
     IDS_UPNPCLOSEONEXIT     "Удалить UPnP перенаправление портов при выходе"
-    IDS_UPNPSKIPWANIP       "Пропуск настройки WAN IP"
-    IDS_UPNPSKIPWANPPP      "Пропуск настройки WAN PPP"
     IDS_SHAREEMULELABEL     "Совместное использование eMule"
     IDS_SHAREEMULEMULTI     "Свои настройки и файлы на приём для каждого пользователя"
     IDS_SHAREEMULEPUBLIC    "Общие настройки и файлы на приём для всех пользователей"

@@ -1440,7 +1440,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Kad. UDP port je v konfliktu s eMule Ext UDP portem nebo eMule Server UDP port. Port byl změněn na %u."
     IDS_CONFIRM_FILEDELETE  "Opravdu máte zájem o smazání všech vybraných souborů z disku?"
     IDS_OPENFOLDER          "Otevřít složku"
-    IDS_RUNASUSER           "Spouštět eMule jako uživatele bez oprávnění"
     IDS_DELETE              "Smazat z disku"
     IDS_BOOTSTRAP           "Bootstrap" //!
     IDS_VIAED2KSQ           "přes ED2K Server/Frontu"
@@ -1480,7 +1479,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Máte opravdu zájem o smazání vybraných IP filtrů?"
     IDS_TOTAL_IPFILTER_LABEL "Celkem IP filtrů:"
     IDS_TOTAL_IPS_LABEL     "Celkem IP:"
-    IDS_RAU_WARNING         "Toto nastavení zvýší bezpečnost eMule proti útokům a zneužití, přičemž využití této možnosti je doporučeno.\nNicméně před aktivací důrazně doporučujeme přečíst manuál!\n\nZměny se projeví až po restartování eMule."
     IDS_APPEND              "Připojit..."
     IDS_SAVE                "Uložit"
     IDS_IP_START            "Začátek"
@@ -1498,8 +1496,6 @@ BEGIN
     IDS_RESETLABEL          "Automatické dokončení (funkce historie)"
     IDS_IRC_IGNOREMISCMESSAGE "Ignorovat různé info zprávy"
     IDS_KNOWN               "Známí"
-    IDS_RAU_RUNNING         "eMule běží jako uživatel bez oprávnění: ""%s"""
-    IDS_RAU_FAILED          "Nepodařilo se spustit eMule jako uživatele bez oprávnění ""eMule_Secure"". Oprávnění současného uživatele (""%s"") zůstávají zachována."
     IDS_KADCONTACTSREAD     "Načteno %u kontaktů ze souboru."
     IDS_ERR_KADCONTACTS     "Žádné kontakty nenalezeny, prosím spus?te bootstrap nebo stáhněte soubor nodes.dat."
     IDS_METATAGS            "Počet meta tagů:"
@@ -1525,19 +1521,10 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Tento soubor není platný pack eMule Skinu."
     IDS_NEXT_REASK          "Příští požadavek tomuto klientovi"
     IDS_A4AF_FILES          "A4AF soubory"
-    IDS_FO_TEMPTCP_S        "Otevřen port %u (TCP) v interním WinXP firewallu pro tuto etapu běhu eMule"
-    IDS_FO_TEMPTCP_F        "Nepodařilo se otevřít port %u (TCP) v interním WinXP firewallu pro tuto etapu běhu eMule"
-    IDS_FO_TEMPUDP_S        "Otevřen port %u (UDP) v interním WinXP firewallu pro tuto etapu běhu eMule"
-    IDS_FO_TEMPUDP_F        "Nepodařilo se otevřít port %u (UDP) v interním WinXP firewallu pro tuto etapu běhu eMule"
-    IDS_FO_PREFBUTTON       "Otevřít tyto porty v interním WinXP firewallu"
-    IDS_FO_PREF_SUCCCEEDED  "Podařilo se otevřít vybrané porty v interním WinXP firewallu.\nZkontrolujte prosím, jestli to nemá vliv na firewally třetích stran nebo routery!"
 END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMule detekoval existující pravidla pro vybrané porty, která nebyla přepsána či nahrazena. Chybějící pravidla byla úspěšně přidána.\nZkontrolujte prosím, jestli to nemá vliv na firewally třetích stran nebo routery!"
-    IDS_FO_PREF_FAILED      "Nepodařilo se nastavit interní WinXP firewall pro vybrané porty!"
-    IDS_FO_PREF_STARTUP     "Otevřít/zavřít porty WinXP firewallu během spouštění/ukončování eMule"
     IDS_LOG_LEVEL           "Úroveň Logu"
     IDS_NEWMSG              "Zpráva od '%s' (IP:%s)"
     IDS_PREF_STARTNEXTFILECATONLY "pouze ve stejné kategorii"
@@ -1834,7 +1821,6 @@ BEGIN
     IDS_WEB_REMOTE_LINK_NOT_ADDED "Odkaz nebyl přidán. Špatné heslo."
     IDS_OPTIONS             "Možnosti"
     IDS_ERR_FAILEDTOLOAD    "Nepodařilo se načíst %s: %s "
-    IDS_RUNNINGRESTRICTED   "eMule běží s omezeným oprávněním"
 END
 
 STRINGTABLE
@@ -1895,14 +1881,10 @@ BEGIN
     IDS_UPNPSETUP           "Nastavuje se přesměrování portů pomocí UPnP..."
     IDS_UPNPFAILED          "UPnP nastavení se nezdařilo. Pokud je to třeba, nastavte prosím přesměrování manuálně!"
     IDS_UPNPSUCCESS         "Pomocí UPnP bylo úspěšně nastaveno přesměrování portů %u (TCP) a %u (UDP)."
-    IDS_FO_PREFBUTTON_NEW   "Otevřít porty ve WinXP SP1 firewall"
-    IDS_UPNP_NOSERVICE      "Služba UPnP Device Host naní spuštěna. Nelze pokračovat v nastavení pomocí UPnP."
     IDS_DELAYEDBYUPNP       "Připojení k síti je zpožděno, nebo? UPnP je zaneprázdněno nastavováním přesměrování portů."
     IDS_DELAYEDBYUPNP2      "Vyčkejte prosím několik sekund, eMule se připojí, jakmile skončí nastavování pomocí UPnP."
     IDS_UPNP                "UPnP" //!
     IDS_UPNPCLOSEONEXIT     "Při ukončení odstranit UPnP přesměrování portů."
-    IDS_UPNPSKIPWANIP       "Vynechat nastavení WAN IP"
-    IDS_UPNPSKIPWANPPP      "Vynechat nastavení WAN PPP"
     IDS_SHAREEMULELABEL     "Sdílení eMule s ostatními uživateli počítače"
     IDS_SHAREEMULEMULTI     "Každý uživatel má své vlastní nastavení a downloady"
     IDS_SHAREEMULEPUBLIC    "Všichni mají stejné nastavení a downloady"

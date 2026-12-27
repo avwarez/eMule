@@ -769,7 +769,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "确实要删除选定的IP过滤规则吗?"
     IDS_TOTAL_IPFILTER_LABEL "总IP过滤规则:"
     IDS_TOTAL_IPS_LABEL     "合计过滤IP数:"
-    IDS_RAU_WARNING         "这个设置加强了eMule抵抗攻击和扫描的能力,我们鼓励你使用这个选项.\n然而我们也强烈建议你在激活这个功能前阅读帮助手册!\n\n更改在重启eMule后生效."
     IDS_APPEND              "附加 ..."
     IDS_SAVE                "保存"
     IDS_IP_START            "开始"
@@ -787,8 +786,6 @@ STRINGTABLE
 BEGIN
     IDS_IRC_IGNOREMISCMESSAGE "忽略杂信息消息"
     IDS_KNOWN               "已知"
-    IDS_RAU_RUNNING         "eMule正以非特权用户身份""%s""运行"
-    IDS_RAU_FAILED          "以非特权用户身份""eMule_Secure""启动eMule失败.保持当前特权身份的用户(""%s"")."
     IDS_KADCONTACTSREAD     "从文件读取%u联系人."
     IDS_ERR_KADCONTACTS     "未发现联系人,请引导或下载nodes.dat文件."
     IDS_METATAGS            "Meta 标签数:"
@@ -893,15 +890,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "这不是一个有效的 eMule 外观文件包."
     IDS_NEXT_REASK          "下次查询这个客户端"
     IDS_A4AF_FILES          "A4AF 文件"
-    IDS_FO_TEMPTCP_S        "在本次eMule运行时,成功地在WinXP内置防火墙中打开 %u (TCP) 端口"
-    IDS_FO_TEMPTCP_F        "在本次eMule运行时,无法在WinXP内置防火墙中打开 %u (TCP) 端口"
-    IDS_FO_TEMPUDP_S        "在本次eMule运行时,成功地在WinXP内置防火墙中打开 %u (UDP) 端口"
-    IDS_FO_TEMPUDP_F        "在本次eMule运行时,无法在WinXP内置防火墙中打开 %u (UDP) 端口"
-    IDS_FO_PREFBUTTON       "在WinXP内置防火墙中打开这些端口"
-    IDS_FO_PREF_SUCCCEEDED  "成功地在WinXP内置防火墙中打开所选择的端口.\n请注意,其他第三方防火墙或者路由器不会受此选项影响!"
-    IDS_FO_PREF_EXISTED     "eMule检测到被选端口的防火墙规则并没有被改写或者替代.原来未添加的规则已经被成功添加.\n请注意,其他第三方防火墙或者路由器不会受此选项影响!"
-    IDS_FO_PREF_FAILED      "无法为被选端口配置WinXP内置防火墙规则!"
-    IDS_FO_PREF_STARTUP     "在启动/退出eMule时,打开/关闭WinXP内置防火墙中的对应端口"
 END
 
 STRINGTABLE
@@ -1577,7 +1565,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Kads UDP端口与eMule的Ext UDP端口或eMule的Server UDP端口冲突.端口已被改为%u."
     IDS_CONFIRM_FILEDELETE  "你确信要从磁盘删除所有选定的文件吗?"
     IDS_OPENFOLDER          "打开文件夹"
-    IDS_RUNASUSER           "以非特权用户身份运行eMule"
     IDS_DELETE              "从磁盘删除"
     IDS_BOOTSTRAP           "引导程序"
     IDS_VIAED2KSQ           "通过ED2K 服务器/队列"
@@ -1752,7 +1739,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_COLL_TEXTFORMAT     "以简单文本方式保存收藏集"
-    IDS_RUNNINGRESTRICTED   "eMule运行在受限状态下"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "USS: 检测到选项中的上传速度限制被提高. 进入快速反应模式60秒."
     IDS_USS_STATE_PREPARING "正在处理..."
@@ -1870,14 +1856,10 @@ BEGIN
     IDS_UPNPSETUP           "正在尝试通过UPnP建立端口映射..."  //"Trying to setup port forwardings with UPnP..."
     IDS_UPNPFAILED          "UPnP端口映射设置,如果需要的话请自行设置这些端口映射!"  //"UPnP failed to setup port forwardings, please forward those ports manually if necessary!"
     IDS_UPNPSUCCESS         "UPnP成功建立了端口%u(TCP) 和 %u(UDP)的端口映射"  //"UPnP successfully set up forwardings for ports %u (TCP) and %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "打开WinXP SP1防火墙的端口"  //"Open ports on WinXP SP1 firewall"
-    IDS_UPNP_NOSERVICE      "UPnP Device Host服务未运行,跳过UPnP设置"  //"UPnP Device Host service is not running, skipping UPnP setup"
     IDS_DELAYEDBYUPNP       "由于UPnP正在配置端口映射,网络连接已被延迟."  //"Connecting to the network is delayed, because UPnP is still busy configuring the port forwardings."
     IDS_DELAYEDBYUPNP2      "请等候数秒,eMule将在UPnP设置完毕时开始连接."  //"Please wait some seconds, eMule will connect as soon as UPnP finished."
     IDS_UPNP                "UPnP" //!
     IDS_UPNPCLOSEONEXIT     "退出时移除UPnP端口映射"  //"Remove UPnP port forwardings on exit"
-    IDS_UPNPSKIPWANIP       "跳过广域网(WAN) IP设置步骤"  //"Skip WAN IP setup"
-    IDS_UPNPSKIPWANPPP      "跳过广域网(WAN) PPP设置步骤"  //"Skip WAN PPP setup"
     IDS_SHAREEMULELABEL     "和本机其他用户分享eMule"  //"Sharing eMule with other computer users"
     IDS_SHAREEMULEMULTI     "每个用户的配置和下载是独立的"  //"Each user has its own configuration and downloads"
     IDS_SHAREEMULEPUBLIC    "所有用户共享相同的配置和下载"  //"Everyone has the same configuration and downloads"

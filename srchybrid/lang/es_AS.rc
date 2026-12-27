@@ -743,8 +743,6 @@ BEGIN
     IDS_RESETLABEL          "Auto-completar (función rexistru)"
     IDS_IRC_IGNOREMISCMESSAGE "Inorar otros mensaxes d’información"
     IDS_KNOWN               "Conocío"
-    IDS_RAU_RUNNING         "eMule ta furrulando como usuariu ensin privilexos ""%s"""
-    IDS_RAU_FAILED          "Error al iniciar eMule como usuariu ensin privilexos ""eMule_Secure"". Guardando los privilexos del usuariu actual (""%s"")."
     IDS_KADCONTACTSREAD     "Lleíos %u contautos d’archivu."
     IDS_ERR_KADCONTACTS     "Nun s’alcontraron contactos, Autoarranca, ó, descarga un archivu nodes.dat."
     IDS_METATAGS            "Númberu de Meta Tag:"
@@ -811,9 +809,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMule detectó qu’esisten regles pa los puertos seleccionaos que nun se puen reemplazar. Añediéronse les regles que falten.\nTener en cuenta qu’esto nun cinca a los Routers o cortafueos de terceros!"
-    IDS_FO_PREF_FAILED      "Error al configurar el cortafueos internu de WinXP pa los puertos seleccionaos!"
-    IDS_FO_PREF_STARTUP     "Abrir/Pesllar puertos nel cortafueos de WinXP cuando s’inicia/pieslla eMule"
     IDS_LOG_LEVEL           "Nivel de rexistru"
     IDS_NEWMSG              "Nuevu mensaxe de '%s' (IP:%s)"
     IDS_PREF_STARTNEXTFILECATONLY "Namás na mesma categoría"
@@ -1518,7 +1513,6 @@ BEGIN
     IDS_KADUDPPORTERR       "El puertu UDP Kademlia ta en conflictu con otru puertu UDP esternu ó puertu Servidor d’eMule. EL puertu camudó a %u."
     IDS_CONFIRM_FILEDELETE  "¿Daveres quies desaniciar tolos archivos seleccionaos del discu?"
     IDS_OPENFOLDER          "Abrir carpeta"
-    IDS_RUNASUSER           "Iniciar eMule como usuariu llimitáu"
     IDS_DELETE              "Borrar del discu"
     IDS_BOOTSTRAP           "Autoarrinque"
     IDS_VIAED2KSQ           "via Servidor/Cola eD2K"
@@ -1558,7 +1552,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "¿De xuru quies desaniciar los filtros IP seleccionaos?"
     IDS_TOTAL_IPFILTER_LABEL "Total d’IP filtraes:"
     IDS_TOTAL_IPS_LABEL     "Total IPs:"
-    IDS_RAU_WARNING         "Esta configuración proporcionará una seguridá adicional a eMule escontra ataques y exploits, y recomendamos l’emplegu d’esta opción.\nSicasí encamentámoste lleer el manual enantes d’activar!\n\nLos cambios tendrán efectu depués de reaniciar eMule."
     IDS_APPEND              "Añadir..."
     IDS_SAVE                "Guardar"
     IDS_IP_START            "Aniciu"
@@ -1583,12 +1576,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Ésti nun ye un paquete d’archivos válidu de Temes visuales pa eMule."
     IDS_NEXT_REASK          "Siguiente pidíu pa esti veceru"
     IDS_A4AF_FILES          "Archivos A4AF"
-    IDS_FO_TEMPTCP_S        "Puertu abiertu %u (TCP) en cortafueos internu de WinXP pa esta sesión d’eMule"
-    IDS_FO_TEMPTCP_F        "Error al abrir el puertu %u (TCP) en cortafueos internu de WinXP pa esta sesión d’eMule"
-    IDS_FO_TEMPUDP_S        "Puertu abiertu %u (UDP) en cortafueos internu de WinXP pa esta sesión d’eMule"
-    IDS_FO_TEMPUDP_F        "Error al abrir el puertu %u (UDP) en cortafueos internu de WinXP pa esta sesión d’eMule"
-    IDS_FO_PREFBUTTON       "Abrir estos puertos nel cortafueos internu de WinXP"
-    IDS_FO_PREF_SUCCCEEDED  "Puertos abiertos con ésitu nel cortafueos internu de WinXP.\n¡Tener en cuenta qu’esto nun afecta a los routers ó cortafueos de terceros!"
 END
 
 STRINGTABLE
@@ -1777,7 +1764,6 @@ BEGIN
     IDS_COLL_ADDINCAT       "Amestar nueves descargues nuna categoría de coleición"
     IDS_VIEWCOLLECTION      "Güeyar coleición"
     IDS_COLL_TEXTFORMAT     "Guardar colección nun formatu de testu cenciellu"
-    IDS_RUNNINGRESTRICTED   "eMule ta furrulando con privilexos reducíos"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "Sensor de velocidá de Subida: Detectáu un aumentu del límite de subida en Preferencies. Va emplegase’l mou de reaición rápida durante 60 seg."
     IDS_USS_STATE_PREPARING "Preparando..."
@@ -1875,14 +1861,10 @@ BEGIN
     IDS_UPNPSETUP           "Trying to setup port forwardings with UPnP..."
     IDS_UPNPFAILED          "UPnP failed to setup port forwardings, please forward those ports manually if necessary!"
     IDS_UPNPSUCCESS         "UPnP successfully set up forwardings for ports %u (TCP) and %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Open ports on WinXP SP1 firewall"
-    IDS_UPNP_NOSERVICE      "UPnP Device Host service is not running, skipping UPnP setup"
     IDS_DELAYEDBYUPNP       "Connecting to the network is delayed, because UPnP is still busy configuring the port forwardings."
     IDS_DELAYEDBYUPNP2      "Please wait some seconds, eMule will connect as soon as UPnP finished."
     IDS_UPNP                "UPnP"
     IDS_UPNPCLOSEONEXIT     "Remove UPnP port forwardings on exit"
-    IDS_UPNPSKIPWANIP       "Skip WAN IP setup"
-    IDS_UPNPSKIPWANPPP      "Skip WAN PPP setup"
     IDS_SHAREEMULELABEL     "Sharing eMule with other computer users"
     IDS_SHAREEMULEMULTI     "Each user has its own configuration and downloads"
     IDS_SHAREEMULEPUBLIC    "Everyone has the same configuration and downloads"

@@ -1415,7 +1415,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Kads UDP port är i konflikt med antingen eMules Ext UDP port eller eMules Server UDP port. Porten ändrades till %u."
     IDS_CONFIRM_FILEDELETE  "Är du säker på att du vill radera alla markerade filer från hårddisken?"
     IDS_OPENFOLDER          "Öppna mapp"
-    IDS_RUNASUSER           "Kör eMule som oprivilegierad användare"
     IDS_DELETE              "Radera från hårddisk"
     IDS_BOOTSTRAP           "Bootstrap" //!
     IDS_VIAED2KSQ           "via ED2K-server/kö"
@@ -1476,7 +1475,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Vill du verkligen ta bort valda IP-filter?"
     IDS_TOTAL_IPFILTER_LABEL "Totalt antal IP-filter:"
     IDS_TOTAL_IPS_LABEL     "Totalt antal IP:"
-    IDS_RAU_WARNING         "Denna inställning göra eMule mer säkert mot attacker och säkerhetsrisker, vi rekommenderar denna inställning.\nVi rekommenderar också starkt att läsa manualen innan du aktiverar denna inställning!\n\nDu måste starta om eMule innan denna inställning verkar."
     IDS_APPEND              "Lägg till..."
     IDS_SAVE                "Spara"
     IDS_IP_START            "Start" //!
@@ -1494,8 +1492,6 @@ BEGIN
     IDS_RESETLABEL          "Automatisk färdigställning (historiefunktion)"
     IDS_IRC_IGNOREMISCMESSAGE "Ignorera allmäna meddelanden"
     IDS_KNOWN               "Känd"
-    IDS_RAU_RUNNING         "eMule körs som oprivilegierad användare ""%s"""
-    IDS_RAU_FAILED          "Misslyckades att starta eMule som oprivilegierad användare ""eMule_Secure"". Använder privilegieringar från nuvarande användare (""%s"")."
     IDS_KADCONTACTSREAD     "Läs %u kontakter från fil."
     IDS_ERR_KADCONTACTS     "Inga kontakter hittade, gör en bootstrap, eller ladda hem en nodes.dat fil."
     IDS_METATAGS            "Metataggar:"
@@ -1528,16 +1524,7 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMule hittade existerande regler för dom valda portarna, dessa kommer inte att skrivas över eller ändras. Regler som saknas har lagts till.\nKom ihåg att andra brandväggar eller routers inte har något med detta att göra!"
-    IDS_FO_PREF_FAILED      "Misslyckades att konfigurera den interna brandväggen i WinXP för dom valda portarna!"
-    IDS_FO_PREF_STARTUP     "Öppna/stäng portar i WinXP:s brandvägg när eMule startar/stängs av"
     IDS_LOG_LEVEL           "Logga grad"
-    IDS_FO_TEMPTCP_S        "Öppnade port %u (TCP) i WinXP:s interna brandvägg för denna eMule session"
-    IDS_FO_TEMPTCP_F        "Misslyckades att öppna port %u (TCP) i WinXP interna brandvägg för denna eMule session"
-    IDS_FO_TEMPUDP_S        "Öppnade port %u (UDP) i WinXP:s interna brandvägg för denna eMule session"
-    IDS_FO_TEMPUDP_F        "Misslyckades att öppna port %u (UDP) i WinXP interna brandvägg för denna eMule session"
-    IDS_FO_PREFBUTTON       "Öppna dessa portar i WinXP:s interna brandvägg"
-    IDS_FO_PREF_SUCCCEEDED  "Lyckades att öppna valda portar i WinXP:s interna brandvägg.\nKom ihåg att inte andra brandväggar eller routers har något med detta att göra!"
     IDS_SOURCESWAPBLOCKED   "Byt blockerade"
     IDS_A4AF_CHECK_THIS_NOW "Kolla denna källa nu (debug)"
     IDS_NEWMSG              "Nytt meddelande från '%s' (IP:%s)"
@@ -1859,7 +1846,6 @@ BEGIN
     IDS_WEB_REMOTE_LINK_NOT_ADDED "Länk ej tillagd. Felaktigt lösenord."
     IDS_OPTIONS             "Inställningar"
     IDS_ERR_FAILEDTOLOAD    "Misslyckades att ladda %s: %s "
-    IDS_RUNNINGRESTRICTED   "eMule körs inte med fulla rättigheter"
     IDS_ARCHPREV_ATTRIBINFO "Filattribut kan bestå av: \r\n\r\nP\tfilen är lösenordsskyddad\r\nD\tär en katalog\r\nC\tkommentar\r\nLx\tkomprimeringsnivå x\r\nM\tkomprimerad data är inte helt nedladdad ännu\r\n<\tfilen kommer från en tidigare volym\r\n>\tfilen fortsätter i nästa volym\r\n"
     IDS_CONTENT_INFO        "Innehåll"
 END
@@ -1896,14 +1882,10 @@ BEGIN
     IDS_UPNPSETUP           "Försöker att ställa in portar med hjälp av UPNP..."
     IDS_UPNPFAILED          "UPnP misslyckades att ställa in port-vidarebefordring, du måste vidarebefordra dessa portar manuellt!"
     IDS_UPNPSUCCESS         "UPnP lyckades med att vidarebefodra portarna %u (TCP) och %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Öppna portar i WinXP SP1 brandvägg"
-    IDS_UPNP_NOSERVICE      "UPnP Device Host service körs inte, hoppar över UPnP-inställning"
     IDS_DELAYEDBYUPNP       "Anslutning till nätverket är fördröjt på grund av att UPnP är upptagen med att ställa in vidarebefordringar av portar."
     IDS_DELAYEDBYUPNP2      "Var god vänta ett par sekunder, eMule kommer att ansluta när UPnP är färdig."
     IDS_UPNP                "UPnP" //!
     IDS_UPNPCLOSEONEXIT     "Ta bort UPnP port-vidarebefordring vid nedstängning"
-    IDS_UPNPSKIPWANIP       "Hoppa över WAN IP inställningar"
-    IDS_UPNPSKIPWANPPP      "Hoppa över PPP inställningar"
     IDS_SHAREEMULELABEL     "Dela eMule med andra användare på datorn"
     IDS_SHAREEMULEMULTI     "Varje användare har egen konfiguration och nedladdningar"
     IDS_SHAREEMULEPUBLIC    "Alla användare har samma konfiguration och nedladdningar"

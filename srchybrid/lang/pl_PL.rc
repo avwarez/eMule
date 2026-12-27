@@ -770,7 +770,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Czy chcesz usunąć wybrane filtry IP?"
     IDS_TOTAL_IPFILTER_LABEL "Ilość filtrów IP:"
     IDS_TOTAL_IPS_LABEL     "Ilość IP:"
-    IDS_RAU_WARNING         "Ta opcja daje eMule dodatkową ochrone przed atakami i wykorzystywaniami, proponuje włączyć tą opcje.\nJednakżę zalecane jest przeczytanie pomocy przed aktywacją!\n\nZmiany będą widoczne po restarcie eMula"
     IDS_APPEND              "Dołącz..."
     IDS_SAVE                "Zapisz"
     IDS_IP_START            "Start" //!
@@ -788,8 +787,6 @@ STRINGTABLE
 BEGIN
     IDS_IRC_IGNOREMISCMESSAGE "Ignoruj różne wiadomości informacyjne"
     IDS_KNOWN               "Znane"
-    IDS_RAU_RUNNING         "eMule uruchomiony przez użytkownika bez uprawnień ""%s"""
-    IDS_RAU_FAILED          "Nie udało się uruchomić eMule's przez użytkownika ""eMule_Secure"". Używam uprawnień aktualnego użytkownika (""%s"")."
     IDS_KADCONTACTSREAD     "Wczytano %u kontaktów z pliku."
     IDS_ERR_KADCONTACTS     "Nie odnaleziono kontatktów, użyj bootstrap'a, lub pobierz plik nodes.dat."
     IDS_METATAGS            "Ilość znaczników meta:"
@@ -895,15 +892,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "To nie jest prawidłowy pakiet ze skórką eMule."
     IDS_NEXT_REASK          "Następne zapytanie do tego klienta"
     IDS_A4AF_FILES          "pliki A4AF"
-    IDS_FO_TEMPTCP_S        "Otwarto port %u (TCP) w wewnętrznym firewallu WinXP na czas trwania sesji eMule"
-    IDS_FO_TEMPTCP_F        "Nie udało się otwarcie portu %u (TCP) w wewnętrznym firewallu WinXP na czas trwania sesji eMule"
-    IDS_FO_TEMPUDP_S        "Otwarto port %u (UDP) w wewnętrznym firewallu WinXP na czas trwania sesji eMule"
-    IDS_FO_TEMPUDP_F        "Nie udało się otwarcie portu %u (UDP) w wewnętrznym firewallu WinXP na czas trwania sesji eMule"
-    IDS_FO_PREFBUTTON       "Otwórz te porty w wewnętrznym firewallu WinXP"
-    IDS_FO_PREF_SUCCCEEDED  "Udało sie otworzyć wybarne porty w wewnętrznym firewallu WinXP.\nZauważ, że inne (doinstalowne) firewalle i routery nie podlegają zmianą!"
-    IDS_FO_PREF_EXISTED     "eMule wykrył istniejące zasady dla  portów, które nie zostały nadpisane lub wymienione. Brakujące zasady zostały utworzone.\nZauważ, że inne (doinstalowne) firewalle i routery nie podlegają zmianą!"
-    IDS_FO_PREF_FAILED      "Nie udało się przekonfigurować wewnętrznego firewalla WinXP dla wybranych portów!"
-    IDS_FO_PREF_STARTUP     "Otwieraj i zamykaj porty w wewnętrznym firewallu WinXP podczas uruchamiania/zamykania eMule"
 END
 
 STRINGTABLE
@@ -1579,7 +1567,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Port UDP KAD konfliktuje z zewnętrznym portem eMule lub z portem serwera. Port został zmieniony na %u."
     IDS_CONFIRM_FILEDELETE  "Czy jesteś pewnien że chcesz usunąć wybrane pliki z dysku?"
     IDS_OPENFOLDER          "Otwórz folder"
-    IDS_RUNASUSER           "Odpal eMula jako nieuprzywilejowanego usera"
     IDS_DELETE              "Usuń z dysku"
     IDS_BOOTSTRAP           "Bootstrap" //!
     IDS_VIAED2KSQ           "Przez eD2K Serwer/Kolejkę"
@@ -1755,7 +1742,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_COLL_TEXTFORMAT     "Zapisz kolekcję w pliku testowym"
-    IDS_RUNNINGRESTRICTED   "eMule jest uruchomiony z ograniczonymi uprawnieniami"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "USS: Samoczynnie podnosi limit wysyłania. (przez 60 sekund czujnik jest w trybie 'szybkiej reakcji')"
     IDS_USS_STATE_PREPARING "Przygotownie..."
@@ -1866,14 +1852,10 @@ BEGIN
     IDS_UPNPSETUP           "Próbuj przekierowywać porty za pomocą UPnP..."
     IDS_UPNPFAILED          "Błąd UPnP przy przekierowywaniu portów, wymagane jest ich ręczne przekierowanie!"
     IDS_UPNPSUCCESS         "UPnP szczęśliwie przekierowało porty %u (TCP) i %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Otwórz porty w firewallu WinXP SP1"
-    IDS_UPNP_NOSERVICE      "Usługa UPnP Host Device nie jest uruchomiona, pominięto konfigurację UPnP."
     IDS_DELAYEDBYUPNP       "Podłączanie do sieci jest wstrzymane, ponieważ UPnP nadal przekierowywuje porty."
     IDS_DELAYEDBYUPNP2      "Poczekaj kilka sekund, eMule zaraz się podłączy, gdyż UPnP zakończyło już działanie."
     IDS_UPNP                "UPnP" //!
     IDS_UPNPCLOSEONEXIT     "Cofaj przekierowanie portów UPnP przy wyjściu"
-    IDS_UPNPSKIPWANIP       "Pomiń konfigurację WAN IP"
-    IDS_UPNPSKIPWANPPP      "Pomiń konfigurację WAN PPP"
     IDS_SHAREEMULELABEL     "Współdziel eMule z pozostałymi użytkownikami komputera"
     IDS_SHAREEMULEMULTI     "Każdy użytkownik ma własną konfigurację i pobierania"
     IDS_SHAREEMULEPUBLIC    "Wszyscy mają tą samą konfigurację i pobierania"

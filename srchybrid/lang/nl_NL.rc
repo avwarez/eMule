@@ -1418,7 +1418,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Kad's UDP-poort heeft een conflict met óf eMule's Ext UDP-poort óf eMule's Server UDP-poort. De poort is veranderd naar %u."
     IDS_CONFIRM_FILEDELETE  "Alle geselcteerde bestanden verwijderen?"
     IDS_OPENFOLDER          "Map openen"
-    IDS_RUNASUSER           "eMule uitvoeren als ongeprivilegeerde gebruiker"
     IDS_DELETE              "Verwijderen van schijf"
     IDS_BOOTSTRAP           "Bootstrap" //!
     IDS_VIAED2KSQ           "Via ED2K-server/wachtrij"
@@ -1479,7 +1478,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Alle geselecteerde IP-filters verwijderen?"
     IDS_TOTAL_IPFILTER_LABEL "Total aantal IP-filters:"
     IDS_TOTAL_IPS_LABEL     "Totale IP's:"
-    IDS_RAU_WARNING         "Deze instelling zorgt voor meer bescherming van eMule tegen aanvallen en lekken en wordt dus aangeraden.\nHet is echter nadrukkelijk aan te bevelen eerst de handleding hierover te lezen!\n\nVeranderingen treden in werking na het herstarten van eMule."
     IDS_APPEND              "Toevoegen..."
     IDS_SAVE                "Opslaan"
     IDS_IP_START            "Start" //!
@@ -1497,8 +1495,6 @@ BEGIN
     IDS_RESETLABEL          "Automatich aanvullen (geschiedenis)"
     IDS_IRC_IGNOREMISCMESSAGE "Negeer overige infoberichten"
     IDS_KNOWN               "Bekend"
-    IDS_RAU_RUNNING         "eMule is uitgevoerd als ongeprivilegeerde gebruiker ""%s"""
-    IDS_RAU_FAILED          "Kan eMule niet starten als ongeprivilegeerde gebruiker ""eMule_Secure"". De rechten van de huidige gebruiker blijven behouden (""%s"")."
     IDS_KADCONTACTSREAD     "%u contacten gelezen van bestand."
     IDS_ERR_KADCONTACTS     "Geen contacten gevonden, gebruik Kad-bootstrap of download een nodes.dat-bestand."
     IDS_METATAGS            "Totaal aantal metatags:"
@@ -1531,16 +1527,7 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMule detecteerde bestaande regels voor de geselecteerde poorten, en deze zijn niet overschreven of vervangen. Missende regels zijn toegevoegd.\nLet op dat andere (bureaublad)firewalls of routers hierdoor niet beïnvloed zijn!"
-    IDS_FO_PREF_FAILED      "Configuren van de interne Windows XP-firewall mislukt voor de geselcteerde poorten!"
-    IDS_FO_PREF_STARTUP     "Open/sluit poorten in de Windows XP-firewall tijdens het starten/verlaten van eMule"
     IDS_LOG_LEVEL           "Logniveau"
-    IDS_FO_TEMPTCP_S        "Poort %u (TCP) is geopend in de interne Windows XP-firewall voor deze eMule-sessie"
-    IDS_FO_TEMPTCP_F        "Openen van poort %u (TCP) mislukt in de interne Windows XP-firewall voor deze eMule-sessie"
-    IDS_FO_TEMPUDP_S        "Poort %u (UDP) geopend in de interne Windows XP-firewall voor deze eMule-sessie"
-    IDS_FO_TEMPUDP_F        "Openen van poort %u (UDP) mislukt in de interne Windows XP-firewall voor deze eMule-sessie"
-    IDS_FO_PREFBUTTON       "Open deze poorten in de interne Windows XP-firewall"
-    IDS_FO_PREF_SUCCCEEDED  "De geselecteerde poorten openen in de interne Windows XP-firewall.\nLet op dat andere (bureaublad)firewalls of routers hierdoor niet beïnvloed zijn!"
     IDS_SOURCESWAPBLOCKED   "Wisselen geblokkeerd"
     IDS_A4AF_CHECK_THIS_NOW "Controleer deze bron nu (debug)"
     IDS_NEWMSG              "Nieuw bericht van '%s' (IP:%s)"
@@ -1852,7 +1839,6 @@ BEGIN
     IDS_WEB_REMOTE_LINK_NOT_ADDED "Verwijzing is niet toegevoegd. Verkeerd wachtwoord."
     IDS_OPTIONS             "Opties"
     IDS_ERR_FAILEDTOLOAD    "Mislukt om %s: %s te laden "
-    IDS_RUNNINGRESTRICTED   "eMule wordt uitgevoerd met verminderde privileges"
     IDS_ERR_FSCANTHANDLEFILE
                             "U kunt dit bestand niet downloaden omdat uw bestandssysteem bestanden groter dan 4 GB niet ondersteund, u zult het dan moeten converteren naar NTFS"
     IDS_NEWVERSIONAVLBETA   "Deze bètaversie is verlopen. Door de natuur van bètaversies, die vaak fouten bevatten, is het belangrijk dat u update naar een stabiele uitgave als dat mogelijk is!"
@@ -1892,14 +1878,10 @@ BEGIN
     IDS_UPNPSETUP           "Probeert om poortdoorverwijzingen met UPnP in te stellen..."
     IDS_UPNPFAILED          "UPnP heeft gefaald met het instellen van poortdoorverwijzingen, verwijs deze poorten a.u.b. zelf door als dit nodig is!"
     IDS_UPNPSUCCESS         "UPnP heeft de doorverwijzingen voor de poorten %u (TCP) en %u (UDP) succesvol ingesteld"
-    IDS_FO_PREFBUTTON_NEW   "Open poorten op een WinXP SP1-firewall"
-    IDS_UPNP_NOSERVICE      "UPnP Device Host-service is niet uitvoerend, slaat instellen van UPnP over"
     IDS_DELAYEDBYUPNP       "Verbinden met het netwerk is vertraagd omdat UPnP nog steeds bezig is met het configureren van de poortdoorverwijzingen."
     IDS_DELAYEDBYUPNP2      "Wacht a.u.b. enkele seconden, eMule zal meteen verbinden als UPnP klaar is."
     IDS_UPNP                "UPnP" //!
     IDS_UPNPCLOSEONEXIT     "UPnP-poortdoorverwijzingen bij afsluiten verwijderen"
-    IDS_UPNPSKIPWANIP       "WAN IP instellen overslaan"
-    IDS_UPNPSKIPWANPPP      "WAN PPP instellen overslaan"
     IDS_SHAREEMULELABEL     "Deelt eMule met andere computergebruikers"
     IDS_SHAREEMULEMULTI     "Iedere gebruiker heeft zijn eigen configuratie en downloads"
     IDS_SHAREEMULEPUBLIC    "Iedereen heeft dezelfde configuratie en downloads"

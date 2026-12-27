@@ -747,8 +747,6 @@ BEGIN
     IDS_RESETLABEL          "自動補完 (履歴機能)"
     IDS_IRC_IGNOREMISCMESSAGE "雑多な情報メッセージを無視"
     IDS_KNOWN               "既知"
-    IDS_RAU_RUNNING         "管理者権限がないユーザー""%s""としてeMuleを起動します"
-    IDS_RAU_FAILED          "管理者権限がないユーザー""eMule_Secure""としてeMuleを起動することに失敗しました。現在のユーザーの権限を維持します(""%s"")。"
     IDS_KADCONTACTSREAD     "ファイルから %u 個の接触先を読み込みました"
     IDS_ERR_KADCONTACTS     "接触先が見つかりません、ブートストラップするかnodes.datファイルをダウンロードして下さい。"
     IDS_METATAGS            "メタタグ カウント:"
@@ -817,9 +815,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMuleは選択されたポート用の既存規則を検出し、これを上書き又は置換できませんでした。\n不足していた規則の追加には成功しています。\nサードパーティ製のデスクトップ用ファイアーウォールやルータがこれを妨げることのないように注意して下さい!"
-    IDS_FO_PREF_FAILED      "選択されたポート用のWinXP内蔵ファイアーウォールの構成に失敗しました!"
-    IDS_FO_PREF_STARTUP     "eMuleの開始/終了時にWinXPのファイアーウォール上のポートを開く/閉じる"
     IDS_LOG_LEVEL           "ログレベル"
     IDS_NEWMSG              "'%s' (IP:%s)からの新しいメッセージ"
     IDS_PREF_STARTNEXTFILECATONLY "同じカテゴリ内のみ"
@@ -1497,7 +1492,6 @@ BEGIN
     IDS_KADUDPPORTERR       "KadのUDPポートはeMuleの外部UDPポート又はサーバーUDPポートのどちらかと競合しています。ポートは%uに変更されました。"
     IDS_CONFIRM_FILEDELETE  "ディスクから選択したファイルを全て削除しますか?"
     IDS_OPENFOLDER          "フォルダを開く"
-    IDS_RUNASUSER           "管理者権限がないユーザーとしてeMuleを起動"
     IDS_DELETE              "ディスクから削除"
     IDS_BOOTSTRAP           "ブートストラップ"
     IDS_VIAED2KSQ           "eD2Kサーバー経由"
@@ -1537,7 +1531,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "選択したIPフィルタを削除してよろしいですか?"
     IDS_TOTAL_IPFILTER_LABEL "総IPフィルタ:"
     IDS_TOTAL_IPS_LABEL     "総IP:"
-    IDS_RAU_WARNING         "この設定はeMuleへの攻撃や搾取に対する追加の安全対策となるため、このオプションを使用することを推奨します。\nしかしこれを使用する前に必ずマニュアルを読むようにしてください!\n\n変更を適用するにはeMuleを再起動して下さい。"
     IDS_APPEND              "追加..."
     IDS_SAVE                "保存"
     IDS_IP_START            "開始"
@@ -1563,12 +1556,6 @@ BEGIN
                             "これは有効なeMuleスキンのパッケージではありません"
     IDS_NEXT_REASK          "次の再問い合わせ"
     IDS_A4AF_FILES          "A4AF ファイル"
-    IDS_FO_TEMPTCP_S        "このeMuleのセッション用にWinXP内蔵ファイアーウォール上のポート %u (TCP) を開きました"
-    IDS_FO_TEMPTCP_F        "このeMuleのセッション用にWinXP内蔵ファイアーウォール上のポート %u (TCP) のオープンに失敗しました"
-    IDS_FO_TEMPUDP_S        "このeMuleのセッション用にWinXP内蔵ファイアーウォール上のポート %u (UDP) を開きました"
-    IDS_FO_TEMPUDP_F        "このeMuleのセッション用にWinXP内蔵ファイアーウォール上のポート %u (UDP) のオープンに失敗しました"
-    IDS_FO_PREFBUTTON       "WinXP内蔵ファイアーウォール上でこれらのポートを開く"
-    IDS_FO_PREF_SUCCCEEDED  "WinXP内蔵ファイアーウォール上で選択されたポートを開くことに成功しました。\nサードパーティ製のデスクトップ用ファイアーウォールやルータがこれをブロックしないように注意して下さい!"
 END
 
 STRINGTABLE
@@ -1862,7 +1849,6 @@ BEGIN
     IDS_LOADFILTER_EMSKINFILES "eMuleスキンファイル"
     IDS_OPTIONS             "オプション"
     IDS_ERR_FAILEDTOLOAD    "%sの読み込みに失敗: %s "
-    IDS_RUNNINGRESTRICTED   "eMuleは制限されたユーザー権限で実行されています"
     IDS_ARCHPREV_ATTRIBINFO "ファイル属性について:\r\n\r\nP\tパスワードで保護されたファイル\r\nD\tディレクトリ\r\nC\tコメント\r\nLx\tレベルx圧縮\r\nM\tダウンロードが不完全な圧縮ファイル\r\n<\t前のボリュームから継続されたファイル\r\n>\t次のボリュームへ続くファイル\r\n"
     IDS_CONTENT_INFO        "コンテンツ情報"
 END
@@ -1899,14 +1885,10 @@ BEGIN
     IDS_UPNPSETUP           "UPnPを使用してポート設定を行っています..."
     IDS_UPNPFAILED          "UPnPを利用したポート設定に失敗しました。必要ならこれらのポートを手動で設定してください!"
     IDS_UPNPSUCCESS         "UPnPはポート %u (TCP) と %u (UDP) の設定に成功しました"
-    IDS_FO_PREFBUTTON_NEW   "WinXP SP1 ファイアーウォール上のポートを開く"
-    IDS_UPNP_NOSERVICE      "UPnPデバイスホストサービスが起動されていません。UPnP設定をスキップします"
     IDS_DELAYEDBYUPNP       "UPnPがポート設定を構成しているため、ネットワーク接続が遅延されます。"
     IDS_DELAYEDBYUPNP2      "数秒間お待ち下さい、UPnP設定が終了するとすぐに接続が開始されます。"
     IDS_UPNP                "UPnP"
     IDS_UPNPCLOSEONEXIT     "終了時にUPnPポート設定を削除する"
-    IDS_UPNPSKIPWANIP       "WAN IP設定をスキップ"
-    IDS_UPNPSKIPWANPPP      "WAN PPP設定をスキップ"
     IDS_SHAREEMULELABEL     "このコンピュータ上の他のユーザーとのeMule共有設定"
     IDS_SHAREEMULEMULTI     "各ユーザーで独自の設定とダウンロードを使用する"
     IDS_SHAREEMULEPUBLIC    "全てのユーザーが同じ設定とダウンロードを使用する"

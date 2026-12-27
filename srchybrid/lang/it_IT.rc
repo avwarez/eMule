@@ -770,7 +770,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Vuoi veramente eliminare i filtri IP selezionati?"
     IDS_TOTAL_IPFILTER_LABEL "Filtri IP totali:"
     IDS_TOTAL_IPS_LABEL     "IP totali:"
-    IDS_RAU_WARNING         "Questa impostazione darà ad eMule una maggiore sicurezza contro gli attacchi ed è consigliabile usarla.\nÈ tuttavia caldamente consigliato di leggere il manuale prima di attivarla!\n\nLe modifiche avranno effetto al prossimo avvio di eMule."
     IDS_APPEND              "Aggiungi..."
     IDS_SAVE                "Salva"
     IDS_IP_START            "Inizio"
@@ -788,8 +787,6 @@ STRINGTABLE
 BEGIN
     IDS_IRC_IGNOREMISCMESSAGE "Ignora i messaggi di informazioni varie"
     IDS_KNOWN               "Conosciuto"
-    IDS_RAU_RUNNING         "eMule è in esecuzione come utente non privilegiato ""%s"""
-    IDS_RAU_FAILED          "Impossibile eseguire eMule come utente ""eMule_Secure"" non privilegiato. Verranno mantenuti i privilegi dell'utente corrente (""%s"")."
     IDS_KADCONTACTSREAD     "Letti %u contatti dal file."
     IDS_ERR_KADCONTACTS     "Nessun contatto trovato, clicca su Bootstrap in Kad o scarica un file ""nodes.dat"""
     IDS_METATAGS            "Conteggio meta tag:"
@@ -895,15 +892,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Questa non è un tema valido per eMule."
     IDS_NEXT_REASK          "Richiesta successiva"
     IDS_A4AF_FILES          "File con fonti in comune a questo"
-    IDS_FO_TEMPTCP_S        "Porta %u (TCP) aperta sul firewall interno di Windows XP per questa sessione di eMule"
-    IDS_FO_TEMPTCP_F        "Tentativo di aprire la porta %u (TCP) sul firewall interno di Windows XP fallito per questa sessione di eMule"
-    IDS_FO_TEMPUDP_S        "Porta %u (UDP) aperta sul firewall interno di Windows XP per questa sessione di eMule"
-    IDS_FO_TEMPUDP_F        "Tentativo di aprire la porta %u (UDP) sul firewall interno di Windows XP fallito per questa sessione di eMule"
-    IDS_FO_PREFBUTTON       "Apri queste porte sul firewall interno di Windows XP"
-    IDS_FO_PREF_SUCCCEEDED  "Le porte selezionate sono state aperte sul firewall interno di Windows XP.\nDa notare che i firewall di terze parti o i router non sono influenzati da queste modifiche!"
-    IDS_FO_PREF_EXISTED     "eMule ha rilevato l'esistenza di regole per le porte selezionate che non saranno sovrascritte o sostituite. Le regole mancanti sono state aggiunte con successo.\nNota che i firewall di terze parti o i router non sono influenzati da queste modifiche!"
-    IDS_FO_PREF_FAILED      "Impossibile configurare il firewall interno di Windows XP per le porte selezionate!"
-    IDS_FO_PREF_STARTUP     "Apri e chiudi le porte sul firewall di Windows XP (solo fino al service pack 1) quando avvii o chiudi eMule."
 END
 
 STRINGTABLE
@@ -1601,7 +1589,6 @@ BEGIN
     IDS_KADUDPPORTERR       "La porta UDP usata dalla rete Kad è in conflitto con quella usata da eMule per il protocollo esteso o per la connessione ai server. La porta è stata cambiata con la %u."
     IDS_CONFIRM_FILEDELETE  "Vuoi davvero rimuovere tutti i file selezionati?"
     IDS_OPENFOLDER          "Apri cartella"
-    IDS_RUNASUSER           "Esegui eMule come utente non privilegiato"
     IDS_DELETE              "Cancella dal disco"
 //    IDS_BOOTSTRAP           "Bootstrap"
     IDS_VIAED2KSQ           "Tramite server"
@@ -1776,7 +1763,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_COLL_TEXTFORMAT     "Salva la collezione in formato testo"
-    IDS_RUNNINGRESTRICTED   "eMule è in esecuzione con privilegi limitati"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "UploadSpeedSense: rilevato un incremento del limite di invio nelle opzioni. Avviata la modalità di reazione veloce per i primi 60 secondi."
     IDS_USS_STATE_PREPARING "Preparazione..."
@@ -1887,14 +1873,10 @@ BEGIN
     IDS_UPNPSETUP           "Sto provando a configurare automaticamente il router con l'UPnP..."
     IDS_UPNPFAILED          "L'UPnP non è riuscito a configurare automaticamente il router per eMule, provare a configurarlo manualmente se necessario!"
     IDS_UPNPSUCCESS         "L'UPnP ha configurato il router con le porte %u (TCP) e %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Apri le porte sul firewall di Windows XP Service Pack 1"
-    IDS_UPNP_NOSERVICE      "Il servizio host dell'UPnP non è in esecuzione, l'UPnP non verrà utilizzato"
     IDS_DELAYEDBYUPNP       "La connessione alla rete è stata ritardata poiché l'UPnP è occupato nel configurare il router."
     IDS_DELAYEDBYUPNP2      "Attendere alcuni secondi, eMule si connetterà non appena l'UPnP avrà terminato."
 //    IDS_UPNP                "UPnP"
     IDS_UPNPCLOSEONEXIT     "Rimuovi la configurazione delle porte tramite UPnP all'uscita da eMule"
-    IDS_UPNPSKIPWANIP       "Non usare il servizio WANIPConnection"//Windows service only!
-    IDS_UPNPSKIPWANPPP      "Non usare il servizio WANPPPConnection"//Windows service only!
     IDS_SHAREEMULELABEL     "Condividi eMule con gli altri utenti del sistema"
     IDS_SHAREEMULEMULTI     "Ogni utente ha la propria configurazione e i propri file in scaricamento"
     IDS_SHAREEMULEPUBLIC    "Ogni utente ha la stessa configurazione e gli stessi file in scaricamento"

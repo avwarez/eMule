@@ -765,7 +765,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "정말 선택된 IP 필터를 삭제하시겠습니까?"
     IDS_TOTAL_IPFILTER_LABEL "전체 IP 필터 개수:"
     IDS_TOTAL_IPS_LABEL     "전체 IP 개수:"
-    IDS_RAU_WARNING         "이 설정은 eMule을 각종 공격으로부터 더 안전하게 보호합니다.\n이 설정의 사용은 권장되지만, 꼭 미리 메뉴얼을 읽어 주십시오.\n\neMule을 다시 시작하면 설정이 적용됩니다."
     IDS_APPEND              "추가..."
     IDS_SAVE                "저장"
     IDS_IP_START            "시작"
@@ -783,8 +782,6 @@ STRINGTABLE
 BEGIN
     IDS_IRC_IGNOREMISCMESSAGE "기타 정보 메시지 무시"
     IDS_KNOWN               "알고 있음"
-    IDS_RAU_RUNNING         "eMule이 제한된 사용자 ""%s""에 의해 실행 중"
-    IDS_RAU_FAILED          "제한된 사용자 ""eMule_Secure""로 eMule을 시작하지 못했습니다. 현재의 사용자 (""%s"") 권한을 유지합니다."
     IDS_KADCONTACTSREAD     "파일에서 %u개의 연락처를 찾음"
     IDS_ERR_KADCONTACTS     "연락처를 찾을 수 없음. 부트스트랩을 다시 하거나 nodes.dat 파일을 다운로드하십시오."
     IDS_METATAGS            "메타 태그 개수:"
@@ -889,15 +886,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "잘못된 eMule 스킨 패키지 파일입니다."
     IDS_NEXT_REASK          "다음 요청"
     IDS_A4AF_FILES          "A4AF 파일"
-    IDS_FO_TEMPTCP_S        "eMule 세션에서 WinXP 내부 방화벽의 %u (TCP) 포트를 열었음"
-    IDS_FO_TEMPTCP_F        "eMule 세션에서 WinXP 내부 방화벽의 %u (TCP) 포트를 여는 데 실패함"
-    IDS_FO_TEMPUDP_S        "eMule 세션에서 WinXP 내부 방화벽의 %u (UDP) 포트를 열었음"
-    IDS_FO_TEMPUDP_F        "eMule 세션에서 WinXP 내부 방화벽의 %u (UDP) 포트를 여는 데 실패함"
-    IDS_FO_PREFBUTTON       "WinXP 내부 방화벽에서 포트 열기"
-    IDS_FO_PREF_SUCCCEEDED  "WinXP 내부 방화벽에서 선택된 포트를 성공적으로 열었음.\n다른 데스크탑 방화벽이나 라우터는 영향을 받지 않음을 유의하십시오!"
-    IDS_FO_PREF_EXISTED     "선택된 포트에는 이미 규칙이 설정되어 있으며 성공적으로 재조정 됨.\n다른 데스크탑 방화벽이나 라우터는 영향을 받지 않음을 유의하십시오!"
-    IDS_FO_PREF_FAILED      "선택된 포트에 대한 WinXP 내부 방화벽 설정에 실패함!"
-    IDS_FO_PREF_STARTUP     "eMule 시작/종료 시 WinXP 방화벽의 포트 열기/닫기"
 END
 
 STRINGTABLE
@@ -1573,7 +1561,6 @@ BEGIN
     IDS_KADUDPPORTERR       "Kad의 UDP 포트가 eMule의 확장 UDP 포트나 eMule의 서버 UDP 포트와 충돌합니다. %u 포트로 변경되었습니다."
     IDS_CONFIRM_FILEDELETE  "선택한 모든 파일을 디스크에서 삭제하시겠습니까?"
     IDS_OPENFOLDER          "폴더 열기"
-    IDS_RUNASUSER           "eMule을 제한된 사용자 계정으로 실행"
     IDS_DELETE              "디스크에서 삭제"
     IDS_BOOTSTRAP           "부트스트랩"
     IDS_VIAED2KSQ           "eD2K 서버 경유"
@@ -1748,7 +1735,6 @@ END
 STRINGTABLE
 BEGIN
     IDS_COLL_TEXTFORMAT     "Simple Text Format으로 수집 저장"
-    IDS_RUNNINGRESTRICTED   "eMule이 제한된 권한으로 실행 중입니다."
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "업로드 속도 감지: 업로드 제한 도달 감지됨. 60초 동안 빠른 상호 모드로 전환."
     IDS_USS_STATE_PREPARING "준비 중..."
@@ -1859,14 +1845,10 @@ BEGIN
     IDS_UPNPSETUP           "UPnP를 사용하여 포트 전송 설정 시도 중..."
     IDS_UPNPFAILED          "UPnP 포트 전송 설정 실패. 필요하다면 수동으로 이 포트들을 전송하십시오!"
     IDS_UPNPSUCCESS         "UPnP가 성공적으로 %u (TCP) 및 %u (UDP) 포트의 전송 설정을 완료했습니다."
-    IDS_FO_PREFBUTTON_NEW   "WinXP SP1 방화벽에서 포트 열기"
-    IDS_UPNP_NOSERVICE      "UPnP 장치 호스트 서비스가 실행 중이 아닙니다. UPnP 설정 취소"
     IDS_DELAYEDBYUPNP       "UPnP가 포트 전송 설정 중이기 때문에 네트워크 접속이 지연됨."
     IDS_DELAYEDBYUPNP2      "잠시만 기다려 주십시오. UPnP가 완료되는대로 eMule이 접속됩니다."
     IDS_UPNP                "UPnP"
     IDS_UPNPCLOSEONEXIT     "종료 시 UPnP 포트 전송 제거"
-    IDS_UPNPSKIPWANIP       "WAN IP를 설정하지 않음"
-    IDS_UPNPSKIPWANPPP      "WAN PPP를 설정하지 않음"
     IDS_SHAREEMULELABEL     "다른 컴퓨터 사용자와 eMule 공유"
     IDS_SHAREEMULEMULTI     "사용자마다 각각 설정 및 다운로드 폴더 할당"
     IDS_SHAREEMULEPUBLIC    "모든 사용자에게 동일한 설정과 다운로드 폴더 할당"

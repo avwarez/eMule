@@ -1424,7 +1424,6 @@ BEGIN
     IDS_KADUDPPORTERR       "El puerto UDP de Kademlia entra en conflicto con otro puerto UDP externo o el puerto ServerUDP de eMule. El puerto se ha cambiado a %u."
     IDS_CONFIRM_FILEDELETE  "¿Estás seguro de querer eliminar todos los archivos seleccionados del disco?"
     IDS_OPENFOLDER          "Abrir carpeta"
-    IDS_RUNASUSER           "Iniciar eMule como Usuario limitado"
     IDS_DELETE              "Eliminar del disco"
     IDS_BOOTSTRAP           "Autoarranque"
     IDS_VIAED2KSQ           "vía Servidor/Cola eD2K"
@@ -1485,7 +1484,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "¿Realmente quieres eliminar los filtros IP seleccionados?"
     IDS_TOTAL_IPFILTER_LABEL "Total de IP filtradas:"
     IDS_TOTAL_IPS_LABEL     "Total IPs:"//!
-    IDS_RAU_WARNING         "Esta configuración proporciona seguridad extra en eMule contra ataques y ""exploits"", por lo que recomendamos el uso de esta opción.\nSin embargo, insistimos en que se lea el manual antes de activarla.\n\nLos cambios tendrán efecto después de reiniciar eMule."
     IDS_APPEND              "Añadir..."
     IDS_SAVE                "Guardar"
     IDS_IP_START            "Inicio"
@@ -1503,8 +1501,6 @@ BEGIN
     IDS_RESETLABEL          "AutoCompletar (función registro)"
     IDS_IRC_IGNOREMISCMESSAGE "Ignorar otros mensajes de información"
     IDS_KNOWN               "Conocido"
-    IDS_RAU_RUNNING         "eMule está funcionando como usuario limitado ""%s"""
-    IDS_RAU_FAILED          "Error al iniciar eMule como usuario limitado ""eMule_Secure"". Guardando los privilegios del usuario actual (""%s"")."
     IDS_KADCONTACTSREAD     "Leídos %u contactos de archivo."
     IDS_ERR_KADCONTACTS     "No se han encontrado contactos, autoarranca o descarga un archivo nodes.dat."
     IDS_METATAGS            "Número de Meta Tag:"
@@ -1537,15 +1533,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_TEMPTCP_S        "Puerto %u (TCP) abierto en el cortafuegos interno de WinXP para esta sesión de eMule"
-    IDS_FO_TEMPTCP_F        "Error al abrir el puerto %u (TCP) en el cortafuegos interno de WinXP para esta sesión de eMule"
-    IDS_FO_TEMPUDP_S        "Puerto %u (UDP) abierto en el cortafuegos interno de WinXP para esta sesión de eMule"
-    IDS_FO_TEMPUDP_F        "Error al abrir el puerto %u (UDP) en el cortafuegos interno de WinXP para esta sesión de eMule"
-    IDS_FO_PREFBUTTON       "Abrir estos puertos en el cortafuegos interno de WinXP"
-    IDS_FO_PREF_SUCCCEEDED  "Puertos abiertos con éxito en el cortafuegos interno de WinXP.\n¡Nótese que esto no afecta a los routers o cortafuegos de terceros!"
-    IDS_FO_PREF_EXISTED     "eMule ha detectado que existen reglas para los puertos seleccionados, las cuales no pueden ser reemplazadas. Se han añadido las reglas que faltan.\n¡Ten en cuenta que esto no afecta a los routers o cortafuegos de terceros!"
-    IDS_FO_PREF_FAILED      "¡Error al configurar el cortafuegos interno de WinXP para los puertos seleccionados!"
-    IDS_FO_PREF_STARTUP     "Abrir/cerrar puertos en el cortafuegos de WinXP cuando se inicia/cierra eMule"
     IDS_LOG_LEVEL           "Nivel de registro"
     IDS_SOURCESWAPBLOCKED   "Intercambio bloqueado"
     IDS_A4AF_CHECK_THIS_NOW "Comprobar esta fuente ahora (debug)"
@@ -1861,7 +1848,6 @@ BEGIN
     IDS_WEB_REMOTE_LINK_NOT_ADDED "Enlace no añadido. La contraseña es incorrecta."
     IDS_OPTIONS             "Opciones"
     IDS_ERR_FAILEDTOLOAD    "Error al cargar %s: %s "
-    IDS_RUNNINGRESTRICTED   "eMule está funcionando con privilegios limitados"
     IDS_ARCHPREV_ATTRIBINFO "Los atributos del archivo pueden contener:\r\n\r\nP\tel archivo está protegido con contraseña\r\nD\tes un directorio\r\nC\tComentario\r\nLx\tNivel de compresión x\r\nM\tdatos comprimidos no acabados de descargar\r\n<\tarchivo continuado desde un volumen anterior\r\n>\tel archivo continúa en el siguiente volumen\r\n"
     IDS_CONTENT_INFO        "Información del contenido"
 END
@@ -1898,14 +1884,10 @@ BEGIN
     IDS_UPNPSETUP           "Intentando redirigir los puertos mediante UPnP"
     IDS_UPNPFAILED          "No se han podido redirigir los puertos mediante UPnP, por favor, ¡abre estos puertos manualmente si es necesario!"
     IDS_UPNPSUCCESS         "Se han redirigido correctamente los puertos %u (TCP) y %u (UDP) mediante UPnP"
-    IDS_FO_PREFBUTTON_NEW   "Abrir los puertos en el cortafuegos de WinXP SP1"
-    IDS_UPNP_NOSERVICE      "El servicio Host de Dispositivo Plug and Play universal no está ejecutándose, no se llevará a cabo la configuración de UPnP"
     IDS_DELAYEDBYUPNP       "La conexión a la red aún no se ha realizado porque UPnP todavía está redirigiendo los puertos"
     IDS_DELAYEDBYUPNP2      "Por favor, espera unos segundos, eMule se conectará a la red cuando UPnP termine."
     IDS_UPNP                "UPnP"//!
     IDS_UPNPCLOSEONEXIT     "Eliminar las redirecciones de puertos de UPnP al salir"
-    IDS_UPNPSKIPWANIP       "No configurar la IP de la WAN"
-    IDS_UPNPSKIPWANPPP      "No configurar el PPP de la WAN"
     IDS_SHAREEMULELABEL     "Compartiendo eMule con otros usuarios"
     IDS_SHAREEMULEMULTI     "Cada usuario tiene su propia configuración y descargas"
     IDS_SHAREEMULEPUBLIC    "Todos tienen la misma configuración y descargas"

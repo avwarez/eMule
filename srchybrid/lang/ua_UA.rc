@@ -744,8 +744,6 @@ BEGIN
     IDS_RESETLABEL          "Авто завершення (функція історії)"
     IDS_IRC_IGNOREMISCMESSAGE "Ігнорувати інші повідомлення"
     IDS_KNOWN               "Відомий"
-    IDS_RAU_RUNNING         "eMule запущено без привілеїв адміна ""%s"""
-    IDS_RAU_FAILED          "Не вдалося запустити eMule без привілеїв адміна ""eMule_Secure"". Збереження привілеїв поточного користувача (""%s"")."
     IDS_KADCONTACTSREAD     "Читання %u контактів."
     IDS_ERR_KADCONTACTS     "Контактів не знайдено. Будь ласка, запустіть самозавантаження чи завантажте nodes.dat."
     IDS_METATAGS            "Рахунок мета теґів:"
@@ -812,9 +810,6 @@ END
 
 STRINGTABLE
 BEGIN
-    IDS_FO_PREF_EXISTED     "eMule визначив вбудований брандмауер на необхідні порти. Вимкнення брандмауера можливе.\nДане повідомлення не поширюється на зовнішні брандмауери чи роутери"
-    IDS_FO_PREF_FAILED      "Не вдалося сконфігурувати необхідні порти брандмауераWinXP"
-    IDS_FO_PREF_STARTUP     "Відкрити/Закрити порти брандмауера WinXP при запуску/виході eMule"
     IDS_LOG_LEVEL           "Рівень лоґу"
     IDS_NEWMSG              "Нове Повідомлення від '%s' (IP:%s)"
     IDS_PREF_STARTNEXTFILECATONLY "Тільки в тій же категорії"
@@ -1519,7 +1514,6 @@ BEGIN
     IDS_KADUDPPORTERR       "UDP порт конфліктує з eMule UDP портом. Порт змінено на %u."
     IDS_CONFIRM_FILEDELETE  "Ви насправді хочете видалити усі вибрані файли з диска?"
     IDS_OPENFOLDER          "Відкрити Теку"
-    IDS_RUNASUSER           "Запускати eMule без привілеїв адміна"
     IDS_DELETE              "Видалити з диска"
     IDS_BOOTSTRAP           "Самозавантаження"
     IDS_VIAED2KSQ           "через eD2K Сервер"
@@ -1559,7 +1553,6 @@ BEGIN
     IDS_DELETEIPFILTERS     "Ви насправді хочете видалити вибрані IP фільтри?"
     IDS_TOTAL_IPFILTER_LABEL "Разом IP фільтрів:"
     IDS_TOTAL_IPS_LABEL     "Разом IP:"
-    IDS_RAU_WARNING         "Ця функція дасть eMule додаткову безпеку проти нападів і її використання рекомендоване. \nОднак вельми рекомендовано ознайомитися з вказівками! \n\nЗміни набудуть чинності після перезавантаження eMule."
     IDS_APPEND              "Додати..."
     IDS_SAVE                "Зберегти"
     IDS_IP_START            "Початок"
@@ -1584,12 +1577,6 @@ BEGIN
     IDS_INSTALL_SKIN_PKG_ERROR "Це хибний пакет файлів eMule обгорток."
     IDS_NEXT_REASK          "Наступний запит"
     IDS_A4AF_FILES          "Файли ЗДФ"
-    IDS_FO_TEMPTCP_S        "Порт %u (TCP) брандмауера WinXP відкрито на дану сесію"
-    IDS_FO_TEMPTCP_F        "Неможливо відкрити порт %u (TCP) брандмауера WinXP на дану сесію"
-    IDS_FO_TEMPUDP_S        "Порт %u (UDP) брандмауера WinXP відкрито на дану сесію"
-    IDS_FO_TEMPUDP_F        "Неможливо відкрити порт %u (UDP) брандмауера WinXP на дану сесію"
-    IDS_FO_PREFBUTTON       "Відкрити ці порти брандмауера WinXP"
-    IDS_FO_PREF_SUCCCEEDED  "Відкривання портів брандмауера WinXP відбулося успішно.\nДане повідомлення не поширюється на зовнішні брандмауери чи роутери!"
 END
 
 STRINGTABLE
@@ -1778,7 +1765,6 @@ BEGIN
     IDS_COLL_ADDINCAT       "Додати нові завантаження до категорії колекції"
     IDS_VIEWCOLLECTION      "Переглянути колекцію"
     IDS_COLL_TEXTFORMAT     "Зберегти коолекцію у звичайний текстовий формат"
-    IDS_RUNNINGRESTRICTED   "eMule працює зі зменшеними привілеями"
     IDS_USS_MANUALUPLOADLIMITDETECTED
                             "Розумна віддача: Помічено збільшення швидкості віддачі в налаштуваннях. Перехід в швидкий режим на 60 секунд."
     IDS_USS_STATE_PREPARING "Підготовка..."
@@ -1889,14 +1875,10 @@ BEGIN
     IDS_UPNPSETUP           "Trying to setup port forwardings with UPnP..."
     IDS_UPNPFAILED          "UPnP failed to setup port forwardings, please forward those ports manually if necessary!"
     IDS_UPNPSUCCESS         "UPnP successfully set up forwardings for ports %u (TCP) and %u (UDP)"
-    IDS_FO_PREFBUTTON_NEW   "Open ports on WinXP SP1 firewall"
-    IDS_UPNP_NOSERVICE      "UPnP Device Host service is not running, skipping UPnP setup"
     IDS_DELAYEDBYUPNP       "Connecting to the network is delayed, because UPnP is still busy configuring the port forwardings."
     IDS_DELAYEDBYUPNP2      "Please wait some seconds, eMule will connect as soon as UPnP finished."
     IDS_UPNP                "UPnP"
     IDS_UPNPCLOSEONEXIT     "Remove UPnP port forwardings on exit"
-    IDS_UPNPSKIPWANIP       "Skip WAN IP setup"
-    IDS_UPNPSKIPWANPPP      "Skip WAN PPP setup"
     IDS_SHAREEMULELABEL     "Sharing eMule with other computer users"
     IDS_SHAREEMULEMULTI     "Each user has its own configuration and downloads"
     IDS_SHAREEMULEPUBLIC    "Everyone has the same configuration and downloads"
