@@ -232,7 +232,7 @@ bool CWebServer::ReloadTemplates()
 		if (thePrefs.GetWSIsEnabled() || m_bServerWorking) {
 			CString buffer;
 			buffer.Format(GetResString(IDS_WS_ERR_LOADTEMPLATE), (LPCTSTR)sFile);
-			AddLogLine(true, buffer);
+			AddLogLine(true, _T("%s"), (LPCTSTR)buffer);
 			AfxMessageBox(buffer, MB_OK);
 			StopServer();
 		}
