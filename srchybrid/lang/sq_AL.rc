@@ -848,7 +848,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Shto te listë e shokëve"
     IDS_IRC_LOADCHANNELLISTONCON "Kur të lidhesh, hap një listë në kanalin e serverit"
     IDS_IRC_ADDASFRIEND     "ju shtoi si shok!"
-    IDS_PW_WARNING          "Numri që ju zgjodhët për ""%s"" është më i madh sesa ai që duron OS-ja juaj:  %u\nKjo mund ta bëjë të paqëndrueshëm sistemin tuaj.\n\nA jeni i sigurt për këtë?"
     IDS_TAKEOVER            "Merre përsipër"
     IDS_CLEANUP             "Pastro"
     IDS_RENAME              "Riemërto"

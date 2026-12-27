@@ -917,7 +917,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Lisää kaverilistaan"
     IDS_IRC_LOADCHANNELLISTONCON "Näytä kanavaluettelo palvelimelle yhdistettäessä"
     IDS_IRC_ADDASFRIEND     "lisäsi sinut ystäväkseen!"
-    IDS_PW_WARNING          "Valitsemasi arvo ""%s"" on suurempi kuin mitä käyttöjärjestelmäsi tukee:  %u\nKäyttöjärjestelmäsi voi muuttua epävakaaksi.\n\nHaluatko varmasti tehdä tämän?"
     IDS_TAKEOVER            "Vaihda"
     IDS_CLEANUP             "Siisti"
     IDS_RENAME              "Nimeä"

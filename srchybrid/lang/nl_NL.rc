@@ -766,7 +766,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Toevoegen aan vriendenlijst"
     IDS_IRC_LOADCHANNELLISTONCON "Serverkanalenlijst laden bij het verbinden."
     IDS_IRC_ADDASFRIEND     "heeft u toegevoegd als vriend!"
-    IDS_PW_WARNING          "Het nummer dat u heeft gekozen voor ""%s"" is groter dan uw OS ondersteunt:  %u\nDit kan er toe leiden dat uw systeem instabiel wordt.\n\nWeet u zeker dat u dit wilt doen?"
     IDS_TAKEOVER            "Overnemen"
     IDS_CLEANUP             "Opschonen"
     IDS_RENAME              "Hernoemen"

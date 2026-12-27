@@ -508,7 +508,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "הוסף לרשימת חברים"
     IDS_IRC_LOADCHANNELLISTONCON "טען רשימת ערוצים של שרת בעת התחברות"
     IDS_IRC_ADDASFRIEND     "הוסיף אותך כחבר!"
-    IDS_PW_WARNING          "המספר שבחרת עבור ""%s"" גדול מידי מתמיכת מערכת ההפעלה:  %u\nהדבר יכול לגרום לאי-יציבות של המערכת.\n\nהאם אתה בטוח שברצונך לשנות?"
     IDS_TAKEOVER            "השתלט"
     IDS_CLEANUP             "נקה"
     IDS_RENAME              "שנה שם"

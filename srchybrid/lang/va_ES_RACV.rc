@@ -771,7 +771,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Afegir a la llista d'amics"
     IDS_IRC_LOADCHANNELLISTONCON "Carregar llista de canals al conectar."
     IDS_IRC_ADDASFRIEND     "afegit com amic"
-    IDS_PW_WARNING          "El número que has seleccionat per a ""%s"" es  \nmolt gran per al teu Windows:  %u\nAçò podria causar que el teu pc siga  \ninestable.\n\n¿Segur que vols fer-ho?"
     IDS_TAKEOVER            "Agarrar"
     IDS_CLEANUP             "Netejar"
     IDS_RENAME              "Renomenar"

@@ -693,8 +693,6 @@ BOOL CTreePropSheet::OnInitDialog()
 		AfxThrowMemoryException();
 	}
 
-	// MFC7-support here (Thanks to Rainer Wollgarten)
-#if _MFC_VER >= 0x0700
 	// Using 'CTreeCtrl::CreateEx' (and it's indeed a good idea to call this one), results in
 	// flawed window styles (border is missing) when running under WinXP themed. ???
 	//m_pwndPageTree->CreateEx(
@@ -710,14 +708,6 @@ BOOL CTreePropSheet::OnInitDialog()
 			, WC_TREEVIEW, _T("PageTree")
 			, WS_TABSTOP | WS_CHILD | WS_VISIBLE | dwTreeStyle
 			, rectTree, this, s_unPageTreeId);
-#else
-	m_pwndPageTree->CreateEx(
-			WS_EX_CLIENTEDGE | WS_EX_NOPARENTNOTIFY
-			, _T("SysTreeView32"), _T("PageTree")
-			, WS_TABSTOP | WS_CHILD | WS_VISIBLE | dwTreeStyle
-			, rectTree, this, s_unPageTreeId);
-
-#endif
 
 // This treeview control was created dynamically, thus it does not derive the font
 // settings from the parent dialog. Need to set the font explicitly so that it fits

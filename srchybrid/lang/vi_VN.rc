@@ -850,7 +850,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Thêm vào Danh sách Bạn bè"
     IDS_IRC_LOADCHANNELLISTONCON "Nạp danh sách Kênh khi kết nối"
     IDS_IRC_ADDASFRIEND     "đã thêm bạn như là Bạn bè!"
-    IDS_PW_WARNING          "Con số bạn chọn cho ""%s"" lớn hơn hỗ trợ của HĐH:  %u\nĐiều này làm cho hệ thống của bạn không ổn định.\n\nBạn có chắc chắn muốn làm điều này không?"
     IDS_TAKEOVER            "Tiếp tục"
     IDS_CLEANUP             "Làm sạch"
     IDS_RENAME              "Đổi tên"

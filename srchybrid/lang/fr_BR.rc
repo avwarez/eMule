@@ -711,7 +711,6 @@ BEGIN
 	IDS_IRC_ADDTOFRIENDLIST	"Ouzhpennañ d'ar roll mignoned"
 	IDS_IRC_LOADCHANNELLISTONCON	"Kargañ ar rollad saloñsoù pa vez kennasket"
 	IDS_IRC_ADDASFRIEND	"en deus ouzhpennet ac'hanoc'h evel mignon !"
-  	IDS_PW_WARNING	"Re vras eo ar werzhiad ho peus dibabet ""%s"" evit bezañ skoret gant ho reizhiad korvoiñ : %u\nGallout a ra lakaat ho   \nreizhiad da vezañ distabil.\n\nHa fellout a ra deoc'h ober an dra-mañ evelkent ?"
 	IDS_TAKEOVER	"Adgolloiñ"
 	IDS_CLEANUP	"Naetaat"
 	IDS_RENAME	"Adenvel"

@@ -806,7 +806,6 @@ BEGIN
     IDS_IRC_LOADCHANNELLISTONCON
                             "Cargar a lista de canais do servidor ao conectar"
     IDS_IRC_ADDASFRIEND     "engadiute como amigo"
-    IDS_PW_WARNING          "O número que tes seleccioado para ""%s"" é maior do que o teu SO soporta:  %u\nIsto pode ocasionar algunha inestabilidade no teu sistema.\n\nEstás seguro de que queres facer isto?"
     IDS_TAKEOVER            "Tomar"
     IDS_CLEANUP             "Limpar"
     IDS_RENAME              "Renomear"

@@ -755,7 +755,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Leggje til i venelista"
     IDS_IRC_LOADCHANNELLISTONCON "Last inn tenarkanalliste ved oppstart"
     IDS_IRC_ADDASFRIEND     "la deg til som ven!"
-    IDS_PW_WARNING          "Talet du har valt for ""%s"" er høgare enn operativsystemet ditt støttar: %u\nDette kan føre til at systemet ditt vert ustabilt.\n\nVil du halde fram?"
     IDS_TAKEOVER            "Ta over"
     IDS_CLEANUP             "Rydd opp"
     IDS_RENAME              "Døype om"

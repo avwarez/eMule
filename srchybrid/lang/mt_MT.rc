@@ -849,7 +849,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Żid mal-lista ta' ħbieb"
     IDS_IRC_LOADCHANNELLISTONCON "Illowdja il-lista ta' channels fuq dan is-server meta tikkonnektja"
     IDS_IRC_ADDASFRIEND     "miżjud bħala ħabibek!"
-    IDS_PW_WARNING          "In-numru li għażilt għal ""%s"" huwa ikbar milli l-OS tiegħek jiflah:  %u\nDan jista jikkawża instabbilta' fis-sistema tiegħek.\n\nŻgur li tixtieq tkompli?"
     IDS_TAKEOVER            "Ħu kontroll"
     IDS_CLEANUP             "Naddaf kollox"
     IDS_RENAME              "Biddel l-isem"

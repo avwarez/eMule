@@ -771,7 +771,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Tilføy til vennelisten"
     IDS_IRC_LOADCHANNELLISTONCON "Last inn serverkanalliste ved tilkobling."
     IDS_IRC_ADDASFRIEND     "la deg til som venn!"
-    IDS_PW_WARNING          "Tallet du har valgt for ""%s"" er høyere enn det ditt OS sttter: %u\nDette kan føre til at ditt system blir ustabilt.\n\nEr du sikker på ditt valg?"
     IDS_TAKEOVER            "Overta"
     IDS_CLEANUP             "Rydd opp"
     IDS_RENAME              "Døp om"

@@ -717,7 +717,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "增加到好友清單"
     IDS_IRC_LOADCHANNELLISTONCON "在連線時載入伺服器頻道"
     IDS_IRC_ADDASFRIEND     "已增加您成好友!"
-    IDS_PW_WARNING          "您選擇的這個數字 ""%s"" 是大於您系統所支援的:  %u\n這也許造成您系統的不穩定.\n\n您確定您要這麼做?"
     IDS_TAKEOVER            "抓取檔名"
     IDS_CLEANUP             "清理"
     IDS_RENAME              "重新命名"

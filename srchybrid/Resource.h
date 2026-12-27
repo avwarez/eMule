@@ -534,7 +534,6 @@
 #define IDS_IRC_ADDTOFRIENDLIST         612
 #define IDS_IRC_LOADCHANNELLISTONCON    613
 #define IDS_IRC_ADDASFRIEND             614
-#define IDS_PW_WARNING                  615
 #define IDS_TAKEOVER                    616
 #define IDS_CLEANUP                     617
 #define IDS_RENAME                      618

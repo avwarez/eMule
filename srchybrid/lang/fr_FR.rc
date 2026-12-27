@@ -763,7 +763,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Ajouter à la liste des amis"
     IDS_IRC_LOADCHANNELLISTONCON "Charger la liste des salons à la connexion"
     IDS_IRC_ADDASFRIEND     "vous a ajouté comme ami !"
-    IDS_PW_WARNING          "La valeur choisie ""%s"" est trop importante pour être supportée par votre système d'exploitation :  %u\nCeci peut rendre votre système instable.\n\nEtes-vous sûrs de vouloir faire cela ?"
     IDS_TAKEOVER            "Remplacer"
     IDS_CLEANUP             "Nettoyer"
     IDS_RENAME              "Renommer"

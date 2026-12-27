@@ -770,7 +770,6 @@ BEGIN
     IDS_IRC_LOADCHANNELLISTONCON
                             "Carregar Lista de Canais do Servidor ao ligar."
     IDS_IRC_ADDASFRIEND     "adicionou-o como amigo!"
-    IDS_PW_WARNING          "O número que seleccionou para ""%s"" é maior que o suportado pelo seu Sistema Operativo:  %u\nIsto pode tornar o seu sistema instável.\n\nTem a certeza de que quer prosseguir?"
     IDS_TAKEOVER            "Usar nome"
     IDS_CLEANUP             "Limpar"
     IDS_RENAME              "Renomear"

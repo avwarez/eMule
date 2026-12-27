@@ -849,7 +849,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "اضف الى قائمة الاصدقاء"
     IDS_IRC_LOADCHANNELLISTONCON "حمل قائمة القنوات عند الاتصال"
     IDS_IRC_ADDASFRIEND     "اضافك كصديق!"
-    IDS_PW_WARNING          "الرقم الذي اخترته ل ""%s"" اكبر من دعم نظامك:  %u\nهذا يسبب عدم الموازنة.\n\nهل انت متأكد بانك تريد الاضافة؟"
     IDS_TAKEOVER            "سيطر"
     IDS_CLEANUP             "نضف"
     IDS_RENAME              "اعادة تسمية"

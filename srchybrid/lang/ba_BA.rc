@@ -771,7 +771,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Lagunen zerrendara gehitu"
     IDS_IRC_LOADCHANNELLISTONCON "Kanal zerrenda kargatu konektatzerakoan"
     IDS_IRC_ADDASFRIEND     "Lagun bezala gehitu zaituzte!"
-    IDS_PW_WARNING          """%s""rentzako aukeratutako zenbakia sistema eragileak onartzen duena baino altuagoa da:  %u\nHonek ezegonkor bihur dezake sistema.\n\nZiur zaude egin nahi duzuna?"
     IDS_TAKEOVER            "Jaso"
     IDS_CLEANUP             "Garbitu"
     IDS_RENAME              "Izena aldatu"

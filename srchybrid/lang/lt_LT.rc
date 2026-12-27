@@ -764,7 +764,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Pridėti prie draugų sąrašo"
     IDS_IRC_LOADCHANNELLISTONCON "Gauti serverio kanalų sąrašą prisijungiant."
     IDS_IRC_ADDASFRIEND     "jūs pridėjo kaip draugą!"
-    IDS_PW_WARNING          "Jūsų pasirinktas ""%s"" skaičius yra didesnis negu palaiko jūsų OS: %u\nKo pasekoje jūsų OS gali pradėt veikti nestabiliai.\n\nAr tikrai norite tai daryti?"
     IDS_TAKEOVER            "Perimti"
     IDS_CLEANUP             "Tvarkyti"
     IDS_RENAME              "Pervardinti"

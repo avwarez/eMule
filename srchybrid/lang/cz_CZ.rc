@@ -807,7 +807,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Přidat přátele do seznamu"
     IDS_IRC_LOADCHANNELLISTONCON "Načíst seznam kanálu serveru po připojení"
     IDS_IRC_ADDASFRIEND     "Vás přidal jako přítele!"
-    IDS_PW_WARNING          "Vámi vybrané číslo ""%s"" je větší než podporuje Váš OS:  %u\nTo může způsobit nestabilitu systému.\n\nJste si jisti, že to vyžadujete?"
     IDS_TAKEOVER            "Převzít"
     IDS_CLEANUP             "Vyčistit"
     IDS_RENAME              "Přejmenovat"

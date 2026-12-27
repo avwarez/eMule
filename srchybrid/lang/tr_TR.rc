@@ -782,7 +782,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Arkadaş listesine ekle"
     IDS_IRC_LOADCHANNELLISTONCON "Bağlandığında sunucu kanal listesini yükle"
     IDS_IRC_ADDASFRIEND     "seni arkadaş olarak ekledi!"
-    IDS_PW_WARNING          """%s"" için seçtiğiniz sayı İS'nizin desteklediğinden çok büyük:  %u\nBu bilgisayarınızın kararsız çalışmasına neden olabilir.\n\nBunu yapmak istediğinize emin misiniz?"
     IDS_TAKEOVER            "Devral"
     IDS_CLEANUP             "Temizle"
     IDS_RENAME              "Yen. Adlandır"

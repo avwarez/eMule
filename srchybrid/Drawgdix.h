@@ -11,7 +11,6 @@ class CSelPen
 class CSelBrush
 class CSelFont
 class CSelBitmap
-class CSelPalette
 class CSelROP2
 class CSelBkMode
 class CSelBkColor
@@ -61,13 +60,6 @@ class CSelBitmap
 	CSelBitmap(CDC *SelectInDC, CDC *pCompatibleToDC, int w, int h)
 	void Select(CBitmap *pBitmap)
 	void Select(CDC *pCompatibleToDC, int w, int h)
-
-class CSelPalette
-	CSelPalette(CDC *pDC, CPalette *pPalette
-				, BOOL fForceBackground = FALSE, BOOL fRealize = TRUE)
-	UINT Select(CPalette *pPalette
-				, BOOL fForceBackground = FALSE, BOOL fRealize = TRUE)
-	void ChangeRestoreFlags(BOOL fForceBackground, BOOL fRealize)
 
 class CSelROP2
 	CSelROP2(CDC *pDC, int drawMode)
@@ -567,75 +559,6 @@ public:
 		return m_pOldBmp;
 	}
 };
-
-// This class is a bit different
-class CSelPalette : public CSelect
-{
-	// You need your own palette, use CPalette
-	CPalette *m_pOldPalette;
-	BOOL	m_fForceBackground;
-	BOOL	m_fRealizePalette;
-
-public:
-
-	explicit CSelPalette(CDC *pDC)
-		: CSelect(pDC)
-		, m_pOldPalette()
-		, m_fForceBackground()
-		, m_fRealizePalette()
-	{
-	}
-
-	CSelPalette(CDC *pDC
-				, CPalette *pPalette
-				, BOOL fForceBackground = FALSE
-				, BOOL fRealize = TRUE)
-		: CSelect(pDC)
-		, m_pOldPalette()
-	{
-		Select(pPalette, fForceBackground, fRealize);
-	}
-
-	~CSelPalette()
-	{
-		Restore();
-	}
-
-	UINT Select(CPalette *pPalette, BOOL fForceBackground = FALSE, BOOL fRealize = TRUE)
-	{
-		ASSERT(pPalette);
-		ASSERT(m_pDC->GetDeviceCaps(RASTERCAPS)&RC_PALETTE);
-		CPalette *pOld = m_pDC->SelectPalette(pPalette, fForceBackground);
-		ASSERT(pOld);
-		if (!m_pOldPalette)
-			m_pOldPalette = pOld;
-		m_fForceBackground = fForceBackground;
-		m_fRealizePalette = fRealize;
-		return fRealize ? m_pDC->RealizePalette() : 0;
-	}
-
-	void ChangeRestoreFlags(BOOL fForceBackground, BOOL fRealize)
-	{
-		m_fForceBackground = fForceBackground;
-		m_fRealizePalette = fRealize;
-	}
-
-	void Restore()
-	{
-		if (m_pOldPalette) {
-			VERIFY(m_pDC->SelectPalette(m_pOldPalette, m_fForceBackground));
-			if (m_fRealizePalette)
-				m_pDC->RealizePalette();
-			m_pOldPalette = NULL;
-		}
-	}
-
-	CPalette* Old() const
-	{
-		return m_pOldPalette;
-	}
-};
-
 
 //******************************************************************
 // Set and restore other characteristics of the DC (no GDI objects)

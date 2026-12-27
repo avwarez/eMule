@@ -766,7 +766,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Barátok hozzáadása"
     IDS_IRC_LOADCHANNELLISTONCON "Kapcsolódáskor szobalista letöltése"
     IDS_IRC_ADDASFRIEND     "hozzáadott barátaihoz!"
-    IDS_PW_WARNING          "Az a szám amit megadtál (""%s"") nagyobb, mint amit az Operációs Rendszered támogatni képes:  %u\nEttől a rendszered instabillá válhat.\n\nBiztos vagy benne, hogy ezt akarod?"
     IDS_TAKEOVER            "Átvesz"
     IDS_CLEANUP             "Takarítás"
     IDS_RENAME              "Átnevez"

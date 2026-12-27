@@ -771,7 +771,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Añadir a lista de amigos"
     IDS_IRC_LOADCHANNELLISTONCON "Cargar lista de canales al conectar."
     IDS_IRC_ADDASFRIEND     "¡Te han añadido como amigo!"
-    IDS_PW_WARNING          "El número seleccionado para ""%s"" es mayor que el que soporta el SO:  %u\nEsto puede causar inestabilidad en el sistema.\n\nEstás seguro de hacerlo?"
     IDS_TAKEOVER            "Tomar"
     IDS_CLEANUP             "Limpiar"
     IDS_RENAME              "Renombrar"

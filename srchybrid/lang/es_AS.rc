@@ -848,7 +848,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Añedir a la llista de collacios"
     IDS_IRC_LOADCHANNELLISTONCON "Cargar llista de canales al conectar"
     IDS_IRC_ADDASFRIEND     "¡añedíu como collaciu!"
-    IDS_PW_WARNING          "El númberu que seleccionasti pa ""%s"" ye mayor que’l que soporta’l OS:  %u\nEsto pue causar inestabilidá nel sistema.\n\n¿De xuru que lo quies facer?"
     IDS_TAKEOVER            "Coyer"
     IDS_CLEANUP             "Llimpiar"
     IDS_RENAME              "Renomar"

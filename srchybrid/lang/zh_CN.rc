@@ -919,7 +919,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "加入好友列表"
     IDS_IRC_LOADCHANNELLISTONCON "连接时加载服务器频道列表"
     IDS_IRC_ADDASFRIEND     "把你加为好友!"
-    IDS_PW_WARNING          "你为""%s""选定的数值超过了操作系统的支持范围: %u\n这可能导致系统不稳定.\n\n确认要设置吗?"
     IDS_TAKEOVER            "替换"
     IDS_CLEANUP             "清除"
     IDS_RENAME              "改名"

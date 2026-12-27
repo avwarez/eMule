@@ -757,7 +757,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Lisa sõprade loendisse"
     IDS_IRC_LOADCHANNELLISTONCON "Lae serveri kanalite loend ühendmisel"
     IDS_IRC_ADDASFRIEND     "lisas Sind oma sõbraks!"
-    IDS_PW_WARNING          "Number, mille te valisite ""%s"" on suurem kui teie OS toetab:  %u\nSee võib teie süsteemi ebastabiilseks muuta.\n\nKas olete kindel, et tahate seda teha?"
     IDS_TAKEOVER            "Asenda"
     IDS_CLEANUP             "Korrasta"
     IDS_RENAME              "Nimeta ümber"

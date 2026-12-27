@@ -762,7 +762,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Lägg till i kompislistan"
     IDS_IRC_LOADCHANNELLISTONCON "Visa serverkanallista vid anslutning."
     IDS_IRC_ADDASFRIEND     "lade till dig som kompis!"
-    IDS_PW_WARNING          "Numret som du har valt ""%s"" är högre än vad ditt OS kan hantera:  %u\nDetta kan göra ditt system ostabilt.\n\nÄr du säker på att du vill göra detta?"
     IDS_TAKEOVER            "Ta över"
     IDS_CLEANUP             "Rensa"
     IDS_RENAME              "Byt namn"

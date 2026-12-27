@@ -792,7 +792,6 @@ BEGIN
     IDS_IRC_LOADCHANNELLISTONCON
                             "Lade beim Verbinden die Raumliste vom Server"
     IDS_IRC_ADDASFRIEND     "Fügte dich als Freund hinzu!"
-    IDS_PW_WARNING          "Die Anzahl für ""%s"" ist größer als es dein Betriebssystem unterstützt:  %u\nDies könnte das System instabil machen!\n\nWillst Du dennoch fortfahren?"
     IDS_TAKEOVER            "Ü&bernehmen"
     IDS_CLEANUP             "&Bereinigen"
     IDS_RENAME              "Umbenenne&n"

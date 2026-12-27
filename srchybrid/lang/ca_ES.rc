@@ -765,7 +765,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Afegir a la llista d'amics"
     IDS_IRC_LOADCHANNELLISTONCON "Carregar llista de canals en connectar."
     IDS_IRC_ADDASFRIEND     "T'han afegit com amic!"
-    IDS_PW_WARNING          "El nombre seleccionat per a ""%s"" és major que el qual suporta el SOTA: %u\nAixò pot causar inestabilitat en el sistema.\n\nEstás segur de fer-lo?"
     IDS_TAKEOVER            "Prendre"
     IDS_CLEANUP             "Netejar"
     IDS_RENAME              "Reanomenar"

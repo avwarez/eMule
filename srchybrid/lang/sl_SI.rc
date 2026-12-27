@@ -764,7 +764,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Dodaj med prijatelje"
     IDS_IRC_LOADCHANNELLISTONCON "Ob priklopu naloži seznam kanalov"
     IDS_IRC_ADDASFRIEND     "vas je dodal med prijatelje!"
-    IDS_PW_WARNING          "Število, ki ste ga izbrali za ""%s"" je večje kot ga podpira vaš sistem:  %u\nTo lahko povzroči nestabilnost sistema.\n\nSte prepričani da želite nadaljevati?"
     IDS_TAKEOVER            "Prevzemi"
     IDS_CLEANUP             "Počisti"
     IDS_RENAME              "Preimenuj"

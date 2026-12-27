@@ -921,7 +921,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Добавить в список друзей"
     IDS_IRC_LOADCHANNELLISTONCON "Загружать список каналов при соединении"
     IDS_IRC_ADDASFRIEND     "добавил вас в список друзей!"
-    IDS_PW_WARNING          "Число, выбранное вами для ""%s"" не поддерживается вашей ОС:  %u\nСистема может стать нестабильной.\n\nВы уверены, что стоит это делать?"
     IDS_TAKEOVER            "Принять"
     IDS_CLEANUP             "Очистить"
     IDS_RENAME              "Переименовать"

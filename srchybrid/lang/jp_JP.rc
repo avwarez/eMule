@@ -855,7 +855,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "友達リストへ追加"
     IDS_IRC_LOADCHANNELLISTONCON "接続時にサーバーチャンネルリストを読み込む"
     IDS_IRC_ADDASFRIEND     "友達リストへ追加しました!"
-    IDS_PW_WARNING          "入力された数値""%s""はOSがサポートする範囲を超えています: %u\nシステムが不安定になる可能性があります。\n\nこのまま続けてよろしいですか?"
     IDS_TAKEOVER            "引き継ぐ"
     IDS_CLEANUP             "クリーンアップ"
     IDS_RENAME              "リネーム"

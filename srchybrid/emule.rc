@@ -2689,7 +2689,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Add to friends list"
     IDS_IRC_LOADCHANNELLISTONCON "Load server channel list on connect"
     IDS_IRC_ADDASFRIEND     "added you as friend!"
-    IDS_PW_WARNING          "The number you have selected for ""%s"" is larger than your OS supports:  %u\nThis may cause your system to become unstable.\n\nAre you sure you want to do this?"
     IDS_TAKEOVER            "Take over"
     IDS_CLEANUP             "Cleanup"
     IDS_RENAME              "Rename"

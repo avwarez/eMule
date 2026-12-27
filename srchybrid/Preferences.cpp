@@ -1480,17 +1480,7 @@ void CPreferences::CreateUserHash()
 
 UINT CPreferences::GetRecommendedMaxConnections()
 {
-	UINT iRealMax = GetMaxWindowsTCPConnections();
-	if (iRealMax == UNLIMITED || iRealMax > 520)
-		return 500;
-
-	if (iRealMax < 20)
-		return iRealMax;
-
-	if (iRealMax <= 256)
-		return iRealMax - 10;
-
-	return iRealMax - 20;
+	return 500;
 }
 
 void CPreferences::SavePreferences()

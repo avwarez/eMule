@@ -922,7 +922,6 @@ BEGIN
     IDS_IRC_LOADCHANNELLISTONCON
                             "Załaduj liste kanałów z serwera przy podłączeniu"
     IDS_IRC_ADDASFRIEND     "dodał cię do listy znajomych!"
-    IDS_PW_WARNING          "Liczba połączeń którą wybrałes dla ""%s"" jest większa niż udostępniana przez system operacyjny.%u\nMoże to spowodować niestabilność systemu.\n\nCzy jesteś pewnien ze chcesz zaakceptować tą liczbę?"
     IDS_TAKEOVER            "Przejmij"
     IDS_CLEANUP             "Wyczyść"
     IDS_RENAME              "Zmień nazwe"

@@ -828,7 +828,6 @@ BEGIN
     IDS_IRC_ADDTOFRIENDLIST "Adaugă la prieteni"
     IDS_IRC_LOADCHANNELLISTONCON "Încarcă lista de canale la conectare."
     IDS_IRC_ADDASFRIEND     "te-a adăugat la prieteni!"
-    IDS_PW_WARNING          "Numărul ales de ""%s"" e mai mare decît suportă sistemul tău de operare:  %u\nComputerul ar putea deveni instabil.\n\nSigur vrei să faci asta?"
     IDS_TAKEOVER            "Modifică"
     IDS_CLEANUP             "Curăţă"
     IDS_RENAME              "Redenumeşte"
