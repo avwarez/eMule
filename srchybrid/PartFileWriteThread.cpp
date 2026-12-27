@@ -237,6 +237,7 @@ void CPartFileWriteThread::WriteBuffers()
 					// it is closed, to be opened again by the next write, only when none is left
 					if (pFile->m_iWrites <= 0)
 						RemFile(pFile);
+					pFile->ReleaseDiskUse();
 					continue;
 				}
 			}
@@ -246,6 +247,7 @@ void CPartFileWriteThread::WriteBuffers()
 			const DWORD dwError = ::GetLastError();
 			theApp.QueueDebugLogLineEx(LOG_ERROR, _T("WriteBuffers error: CPartFile cannot be written"));
 			FailWrite(item, dwError);
+			pFile->ReleaseDiskUse();
 		}
 	}
 }
@@ -294,7 +296,11 @@ void CPartFileWriteThread::WriteCompletionRoutine(DWORD dwBytesWritten, DWORD dw
 					ASSERT(dwBytesWritten == 1);
 					if (pFile->m_hWrite != INVALID_HANDLE_VALUE) {
 						::FlushFileBuffers(pFile->m_hWrite);
-						pFile->m_hpartfile.SetLength(pBuffer->start); //truncate the extra byte
+						// 97zza: with the thread's own handle, m_hpartfile is closed when the download is cancelled
+						FILE_END_OF_FILE_INFO eof;
+						eof.EndOfFile.QuadPart = (LONGLONG)pBuffer->start;
+						if (!::SetFileInformationByHandle(pFile->m_hWrite, FileEndOfFileInfo, &eof, sizeof eof)) //truncate the extra byte
+							theApp.QueueDebugLogLineEx(LOG_WARNING, _T("Download disk I/O: truncating \"%s\" failed, error %lu"), (LPCTSTR)pFile->GetFileName(), ::GetLastError());
 					}
 					delete pBuffer;
 				}
@@ -307,6 +313,8 @@ void CPartFileWriteThread::WriteCompletionRoutine(DWORD dwBytesWritten, DWORD dw
 	} else if (pFile)
 		RemFile(pFile);
 
+	if (pFile)
+		pFile->ReleaseDiskUse(); // 97zza: last, the main thread may delete the file and its buffers from here on
 	delete pOvWrite;
 }
 

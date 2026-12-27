@@ -297,6 +297,7 @@ void CUploadQueue::Process()
 
 	if (theApp.m_pUploadDiskIOThread != NULL)
 		theApp.m_pUploadDiskIOThread->LowerPriorityOfTroubledFiles(); // 97p
+	CKnownFile::DeleteUnusedFiles(); // 97zza
 
 	if (ForceNewClient())
 		// There's not enough open uploads. Open another one.

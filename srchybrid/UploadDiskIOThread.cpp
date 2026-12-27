@@ -312,6 +312,8 @@ void CUploadDiskIOThread::StartCreateNextBlockPackage(UploadingToClient_Struct *
 			CKnownFile *pFile = theApp.sharedfiles->GetFileByID(currentblock->FileID);
 			if (pFile == NULL)
 				throwCStr(_T("CUploadDiskIOThread::StartCreateNextBlockPackage: shared file not found"));
+			CFileDiskUse fileUse; // 97zza: for this pass only, a read that is started counts its own
+			fileUse.Set(pFile);
 			if (pFile->bNoNewReads) //should be moving to incoming
 				return;
 
@@ -357,6 +359,7 @@ void CUploadDiskIOThread::StartCreateNextBlockPackage(UploadingToClient_Struct *
 				}
 			}
 			++pFile->nInUse;
+			pFile->AddDiskUse(); // 97zza: released by ReadCompletionRoutine()
 			pOverlappedRead->pos = m_listPendingIO.AddTail(pOverlappedRead);
 			DEBUG_ONLY(dbgDataReadPending += uTogo);
 
@@ -458,6 +461,7 @@ void CUploadDiskIOThread::ReadCompletionRoutine(DWORD dwRead, const OverlappedRe
 	// cleanup
 	delete[] pOvRead->pBuffer;
 	delete pOvRead;
+	pKnownFile->ReleaseDiskUse(); // 97zza: last, the main thread may delete the file from here on
 }
 
 bool CUploadDiskIOThread::ShouldCompressBasedOnFilename(const CString &strFileName)

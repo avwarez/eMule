@@ -1685,6 +1685,7 @@ void CemuleDlg::OnClose()
 
 	theApp.m_pUploadDiskIOThread->EndThread();
 	theApp.m_pPartFileWriteThread->EndThread();
+	CKnownFile::DeleteUnusedFiles(true); // 97zza
 
 	// saving data & stuff
 	theApp.emuledlg->preferenceswnd->m_wndSecurity.DeleteDDB();

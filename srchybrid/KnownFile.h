@@ -15,6 +15,7 @@
 //along with this program; if not, write to the Free Software
 //Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 #pragma once
+#include <atomic>
 #include "BarShader.h"
 #include "StatisticFile.h"
 #include "ShareableFile.h"
@@ -143,6 +144,13 @@ public:
 	int			nInUse; //count outstanding I/O (reads) to know if the file is in use
 	bool		bCompress;
 	bool		bNoNewReads; //blocks new overlapped reads
+
+	// 97zza: the disk threads keep a pointer to the file for every read or write that is queued or
+	// under way; a file taken off all lists is deleted only once none of them is left
+	void	AddDiskUse()								{ ++m_nDiskUses; }
+	void	ReleaseDiskUse()							{ --m_nDiskUses; } // the disk thread must not touch the file after this
+	void	DeleteWhenUnused();							// main thread only, instead of 'delete'
+	static void	DeleteUnusedFiles(bool bAll = false);	// main thread only
 #ifdef _DEBUG
 	// Diagnostic Support
 	virtual void AssertValid() const;
@@ -159,6 +167,8 @@ protected:
 
 private:
 	static CBarShader s_ShareStatusBar;
+	static CTypedPtrList<CPtrList, CKnownFile*> s_listToDelete; // 97zza: see DeleteWhenUnused()
+	std::atomic<int> m_nDiskUses;
 	Kademlia::WordList wordlist;
 	time_t	m_timeLastSeen; // we only "see" files when they are in a shared directory
 	time_t	m_lastPublishTimeKadSrc;
@@ -172,4 +182,19 @@ private:
 	bool	m_bAutoUpPriority;
 	bool	m_PublishedED2K;
 	bool	m_bAICHRecoverHashSetAvailable;
+};
+
+// 97zza: counts a use of a file by a disk thread until the end of the scope
+class CFileDiskUse
+{
+public:
+	CFileDiskUse()										: m_pFile() {}
+	~CFileDiskUse()										{ if (m_pFile) m_pFile->ReleaseDiskUse(); }
+	CFileDiskUse(const CFileDiskUse&) = delete;
+	CFileDiskUse& operator=(const CFileDiskUse&) = delete;
+
+	void	Set(CKnownFile *pFile)						{ ASSERT(!m_pFile && pFile); pFile->AddDiskUse(); m_pFile = pFile; }
+
+private:
+	CKnownFile *m_pFile;
 };

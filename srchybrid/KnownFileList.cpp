@@ -327,7 +327,7 @@ bool CKnownFileList::SafeAddKFile(CKnownFile *toadd)
 			if (sharedctrl.m_hWnd)
 				sharedctrl.RemoveFile(pFileInMap, true);
 		}
-		delete pFileInMap;
+		pFileInMap->DeleteWhenUnused(); // 97zza: uploads may still be reading it
 	}
 	m_Files_map[key] = toadd;
 	if (bRemovedDuplicateSharedFile)

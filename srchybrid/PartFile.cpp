@@ -3111,7 +3111,7 @@ void CPartFile::DeletePartFile()
 		LogError(LOG_STATUSBAR, sFmt, (LPCTSTR)TMPName);
 	}
 
-	delete this;
+	DeleteWhenUnused(); // 97zza: its data may still be on the way to the disk, or being read for uploads
 }
 
 bool CPartFile::HashSinglePart(UINT partnumber, bool *pbAICHReportedOK)
@@ -4114,9 +4114,12 @@ void CPartFile::FlushBuffer(bool bForceICH, bool bNoAICH)
 					if (!bLocked) {
 						bLocked = true;
 						pThread->m_lockFlushList.Lock();
-						if (uAllocate == 1) //an extra byte to allocate
+						if (uAllocate == 1) { //an extra byte to allocate
+							AddDiskUse();
 							pThread->m_FlushList.AddHead(ToWrite{ this, new PartFileBufferedData{m_nFileSize, m_nFileSize} });
+						}
 					}
+					AddDiskUse(); // 97zza: released by the writing thread, once done with the item
 					if (uAllocate == 2 && pos == NULL) //using the last item for allocation
 						pThread->m_FlushList.AddHead(ToWrite{this, item});
 					else

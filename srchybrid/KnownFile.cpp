@@ -74,6 +74,7 @@ CKnownFile::CKnownFile()
 	, nInUse()
 	, bCompress()
 	, bNoNewReads()
+	, m_nDiskUses()
 	, m_timeLastSeen()
 	, m_lastPublishTimeKadSrc()
 	, m_lastPublishTimeKadNotes()
@@ -97,6 +98,34 @@ CKnownFile::~CKnownFile()
 	ASSERT(!nInUse);
 	CUploadDiskIOThread::DissociateFile(this);
 	delete m_pCollection;
+}
+
+CTypedPtrList<CPtrList, CKnownFile*> CKnownFile::s_listToDelete;
+
+// 97zza: the file must be off every list from which a disk thread could get it, so that the
+// number of its uses can only go down
+void CKnownFile::DeleteWhenUnused()
+{
+	const int nDiskUses = m_nDiskUses;
+	if (nDiskUses <= 0)
+		delete this;
+	else {
+		AddDebugLogLine(false, _T("\"%s\" is removed from memory after the %d disk operations still using it"), (LPCTSTR)GetFileName(), nDiskUses);
+		s_listToDelete.AddTail(this);
+	}
+}
+
+// 97zza: bAll is for the shutdown, when the disk threads have ended
+void CKnownFile::DeleteUnusedFiles(bool bAll)
+{
+	for (POSITION pos = s_listToDelete.GetHeadPosition(); pos != NULL;) {
+		POSITION pos2 = pos;
+		CKnownFile *pFile = s_listToDelete.GetNext(pos);
+		if (bAll || pFile->m_nDiskUses <= 0) {
+			s_listToDelete.RemoveAt(pos2);
+			delete pFile;
+		}
+	}
 }
 
 #ifdef _DEBUG
