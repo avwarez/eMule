@@ -666,12 +666,13 @@ SocketSentBytes CEMSocket::SendStd(uint32 maxNumberOfBytesToSend, uint32 minFrag
 
 				lastSent = timeGetTime();
 
+				// 97zz: set before sending and left alone if the send blocks: OnSend(), in the main thread,
+				// clears it without the lock and may do so before Send() has returned here
+				m_bBusy = true;
 				uint32 result = CEncryptedStreamSocket::Send(sendbuffer + m_sent, tosend); // deadlake PROXYSUPPORT - changed to AsyncSocketEx
 				if (result == (uint32)SOCKET_ERROR) {
 					uint32 error = (uint32)CAsyncSocket::GetLastError();
 					if (error == WSAEWOULDBLOCK) {
-						m_bBusy = true;
-
 						//m_wasBlocked = true;
 						sendLocker.Unlock();
 
@@ -679,6 +680,7 @@ SocketSentBytes CEMSocket::SendStd(uint32 maxNumberOfBytesToSend, uint32 minFrag
 						return ret;
 					}
 					// Send() gave an error
+					m_bBusy = false;
 					ret.success = false;
 					//DEBUG_ONLY( AddDebugLogLine(true,"EMSocket: An error has occurred: %i", error) );
 				} else {

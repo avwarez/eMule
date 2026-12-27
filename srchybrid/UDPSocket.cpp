@@ -656,10 +656,10 @@ void CUDPSocket::OnSend(int nErrorCode)
 			DebugLogError(_T("Error: Server UDP socket: Failed to send packet - %s"), (LPCTSTR)GetErrorMessage(nErrorCode, 1));
 		return;
 	}
-	m_bWouldBlock = false;
 
 // ZZ:UploadBandWithThrottler (UDP) -->
 	sendLocker.Lock();
+	m_bWouldBlock = false; // 97zz: under the lock, or a SendTo() that is just failing could set it again after this
 	bool bQueue = !controlpacket_queue.IsEmpty();
 	sendLocker.Unlock();
 	if (bQueue)
