@@ -54,6 +54,7 @@ private:
 	static UINT AFX_CDECL RunProc(LPVOID pParam);
 	UINT		RunInternal();
 	BOOL		GetNextCompletion(DWORD &dwRead, ULONG_PTR &completionKey, OverlappedRead_Struct *&pCurIO, DWORD dwWait);
+	void		ReportReadError(const OverlappedRead_Struct &OverlappedRead, DWORD dwError);
 	void		ReportTroubledFile(const CKnownFile *pFile);
 	void		FreeFailedIO();
 

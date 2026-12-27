@@ -68,15 +68,7 @@ BOOL CUploadDiskIOThread::GetNextCompletion(DWORD &dwRead, ULONG_PTR &completion
 		return TRUE;
 	const DWORD dwError = ::GetLastError();
 	if (pCurIO != NULL) {
-		// a read that eMule cancelled itself, by closing the file under it (DissociateFile()), says nothing about the disk
-		if (dwError == ERROR_OPERATION_ABORTED || pCurIO->pFile->m_hRead == INVALID_HANDLE_VALUE)
-			theApp.QueueDebugLogLineEx(LOG_INFO, _T("Upload disk I/O: reading \"%s\" at %I64u-%I64u was cancelled, error %lu")
-				, (LPCTSTR)pCurIO->pFile->GetFileName(), pCurIO->uStartOffset, pCurIO->uEndOffset, dwError);
-		else {
-			theApp.QueueLogLineEx(LOG_ERROR, _T("Upload disk I/O: reading \"%s\" at %I64u-%I64u failed, error %lu: %s - the upload it was for is stopped, the others go on")
-				, (LPCTSTR)pCurIO->pFile->GetFileName(), pCurIO->uStartOffset, pCurIO->uEndOffset, dwError, (LPCTSTR)GetErrorMessage(dwError, 1));
-			ReportTroubledFile(pCurIO->pFile);
-		}
+		ReportReadError(*pCurIO, dwError);
 		dwRead = 0;
 		return TRUE;
 	}
@@ -85,6 +77,21 @@ BOOL CUploadDiskIOThread::GetNextCompletion(DWORD &dwRead, ULONG_PTR &completion
 			, dwError, (LPCTSTR)GetErrorMessage(dwError, 1));
 	::SetLastError(dwError);
 	return FALSE;
+}
+
+// 97zo: a read may also fail at once, as most do under Wine: that is reported in the same way
+void CUploadDiskIOThread::ReportReadError(const OverlappedRead_Struct &OverlappedRead, DWORD dwError)
+{
+	const CKnownFile *pFile = OverlappedRead.pFile;
+	// a read that eMule cancelled itself, by closing the file under it (DissociateFile()), says nothing about the disk
+	if (dwError == ERROR_OPERATION_ABORTED || pFile->m_hRead == INVALID_HANDLE_VALUE)
+		theApp.QueueDebugLogLineEx(LOG_INFO, _T("Upload disk I/O: reading \"%s\" at %I64u-%I64u was cancelled, error %lu")
+			, (LPCTSTR)pFile->GetFileName(), OverlappedRead.uStartOffset, OverlappedRead.uEndOffset, dwError);
+	else {
+		theApp.QueueLogLineEx(LOG_ERROR, _T("Upload disk I/O: reading \"%s\" at %I64u-%I64u failed, error %lu: %s - the upload it was for is stopped, the others go on")
+			, (LPCTSTR)pFile->GetFileName(), OverlappedRead.uStartOffset, OverlappedRead.uEndOffset, dwError, (LPCTSTR)GetErrorMessage(dwError, 1));
+		ReportTroubledFile(pFile);
+	}
 }
 
 void CUploadDiskIOThread::ReportTroubledFile(const CKnownFile *pFile)
@@ -234,7 +241,12 @@ bool CUploadDiskIOThread::AssociateFile(CKnownFile *pFile)
 			: pFile->GetFilePath());
 		pFile->m_hRead = ::CreateFile(fullname, GENERIC_READ, FILE_SHARE_WRITE | FILE_SHARE_READ | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, FILE_FLAG_OVERLAPPED, NULL);
 		if (pFile->m_hRead == INVALID_HANDLE_VALUE) {
-			theApp.QueueDebugLogLineEx(LOG_ERROR, _T("Failed to open \"%s\" for overlapped read: %s"), (LPCTSTR)fullname, (LPCTSTR)GetErrorMessage(::GetLastError(), 1));
+			const DWORD dwError = ::GetLastError();
+			theApp.QueueLogLineEx(LOG_ERROR, _T("Upload disk I/O: opening \"%s\" failed, error %lu: %s - the upload it was for is stopped, the others go on")
+				, (LPCTSTR)fullname, dwError, (LPCTSTR)GetErrorMessage(dwError, 1));
+			// 97zo: a file that is gone, or that another program keeps for itself, says nothing about the disk
+			if (dwError != ERROR_FILE_NOT_FOUND && dwError != ERROR_PATH_NOT_FOUND && dwError != ERROR_ACCESS_DENIED && dwError != ERROR_SHARING_VIOLATION)
+				ReportTroubledFile(pFile);
 			return false;
 		}
 		if (m_hPort != ::CreateIoCompletionPort(pFile->m_hRead, m_hPort, (ULONG_PTR)pFile, 0)) {
@@ -340,7 +352,8 @@ void CUploadDiskIOThread::StartCreateNextBlockPackage(UploadingToClient_Struct *
 						theApp.QueueDebugLogLineEx(LOG_WARNING, _T("ReadFile failed, possibly too many pending requests, trying again later"));
 						return; // make this a recoverable error, as it might just be that we have too many requests in which case we just need to wait
 					}
-					throw _T("ReadFile Error: ") + GetErrorMessage(::GetLastError());
+					ReportReadError(*pOverlappedRead, dwError);
+					throw _T("ReadFile Error: ") + GetErrorMessage(dwError);
 				}
 			}
 			++pFile->nInUse;
