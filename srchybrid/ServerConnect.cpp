@@ -417,7 +417,9 @@ void CServerConnect::CheckForTimeout()
 			return;
 		}
 
-		if (curTick - tmpkey >= dwServerConnectTimeout) {
+		// 97zr: signed, as an attempt that TryAnotherConnectionRequest() adds below may come up in this same
+		// loop, with a time after curTick
+		if ((LONG)(curTick - tmpkey) >= (LONG)dwServerConnectTimeout) {
 			LogWarning(GetResString(IDS_ERR_CONTIMEOUT), (LPCTSTR)tmpsock->cur_server->GetListName(), tmpsock->cur_server->GetAddress(), tmpsock->cur_server->GetPort());
 			connectionattempts.RemoveKey(tmpkey);
 			DestroySocket(tmpsock);
