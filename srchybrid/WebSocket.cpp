@@ -60,7 +60,11 @@ static int WebNetSend(void *ctx, const unsigned char *buf, size_t len)
 {
 	const SOCKET hSocket = (SOCKET)(UINT_PTR)(unsigned)static_cast<mbedtls_net_context*>(ctx)->fd;
 	const int nRes = WebSend(hSocket, buf, (DWORD)len);
-	return nRes > 0 ? nRes : MBEDTLS_ERR_NET_SEND_FAILED;
+	if (nRes > 0)
+		return nRes;
+	// 97zi: a connection closed by the other end is told apart, as mbedtls_net_send() does
+	const int nErr = nRes ? ::WSAGetLastError() : 0;
+	return nErr == WSAECONNRESET || nErr == WSAECONNABORTED ? MBEDTLS_ERR_NET_CONN_RESET : MBEDTLS_ERR_NET_SEND_FAILED;
 }
 
 mbedtls_ssl_config conf;
