@@ -21,7 +21,7 @@ struct UpDown
 struct Session
 {
 	CTime	startTime;
-	long	lSession;
+	LONGLONG	lSession;	// 97z: was a long
 	int		lastcat;
 	bool	admin;
 };
@@ -321,7 +321,7 @@ protected:
 	static void		_ProcessFileReq(const ThreadData &Data);
 
 private:
-	static CString	_GetHeader(const ThreadData &Data, long lSession);
+	static CString	_GetHeader(const ThreadData &Data, LONGLONG lSession);
 	static const CString _GetFooter(const ThreadData &Data);
 	static CString	_GetServerList(const ThreadData &Data);
 	static CString	_GetTransferList(const ThreadData &Data);
@@ -347,17 +347,17 @@ private:
 	static CString	_ParseURL(const CString &URL, const CString &fieldname);
 	static CString	_ParseURLArray(CString URL, CString fieldname);
 	static void		_ConnectToServer(const CString &sIP, int nPort);
-	static bool		_IsLoggedIn(const ThreadData &Data, long lSession);
+	static bool		_IsLoggedIn(const ThreadData &Data, LONGLONG lSession);
 	static void		_RemoveTimeOuts(const ThreadData &Data);
-	static bool		_RemoveSession(const ThreadData &Data, long lSession);
-	static void		_LockSession(const ThreadData &Data, long lSession);
+	static bool		_RemoveSession(const ThreadData &Data, LONGLONG lSession);
+	static void		_LockSession(const ThreadData &Data, LONGLONG lSession);
 	static CString	_SpecialChars(const CString &cstr, bool noquote = true);
 	static CString	_GetPlainResString(UINT nID, bool noquote = true);
 	static void		_GetPlainResString(CString &rstrOut, UINT nID, bool noquote = true);
 	static int		_GzipCompress(Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen, int level);
 	static CString	_LoadTemplate(const CString &sAll, const CString &sTemplateName);
-	static Session	_GetSessionByID(const ThreadData &Data, long sessionID);
-	static bool		_IsSessionAdmin(const ThreadData &Data, long sessionID);
+	static Session	_GetSessionByID(const ThreadData &Data, LONGLONG sessionID);
+	static bool		_IsSessionAdmin(const ThreadData &Data, LONGLONG sessionID);
 	static bool		_IsSessionAdmin(const ThreadData &Data, const CString &strSsessionID);
 	static CString	_GetPermissionDenied();
 	static CString	_GetDownloadGraph(const ThreadData &Data, const CString &filehash);
@@ -365,8 +365,9 @@ private:
 	static CString	_GetSubCatLabel(int cat);
 	static CString  _GetRemoteLinkAddedOk(const ThreadData &Data);
 	static CString  _GetRemoteLinkAddedFailed(const ThreadData &Data);
-	static void		_SetLastUserCat(const ThreadData &Data, long lSession, int cat);
-	static int		_GetLastUserCat(const ThreadData &Data, long lSession);
+	static void		_SetLastUserCat(const ThreadData &Data, LONGLONG lSession, int cat);
+	static int		_GetLastUserCat(const ThreadData &Data, LONGLONG lSession);
+	static LONGLONG	_NewSessionID();	// 97z
 	static void		_MakeTransferList(CString &Out, CWebServer *pThis, const ThreadData &Data, void *FilesArray, void *UploadArray, bool bAdmin);
 	static void		_SetBoolean(bool &var, const CString &URL, LPCTSTR pFieldname);
 

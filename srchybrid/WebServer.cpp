@@ -34,6 +34,7 @@
 #include "UpDownClient.h"
 #include "PartFile.h"
 #include "UserMsgs.h"
+#include "cryptopp/osrng.h" // 97z
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -409,7 +410,7 @@ void CWebServer::_ProcessURL(const ThreadData &Data)
 		bool justAddLink = false;
 		bool login = false;
 		CString sSession(_ParseURL(Data.sURL, _T("ses")));
-		long lSession = _tstol(sSession);
+		LONGLONG lSession = _tstoi64(sSession); // 97z
 
 		if (_ParseURL(Data.sURL, _T("w")) == _T("password")) {
 			const CString &ip(ipstr(Data.inadr));
@@ -424,7 +425,7 @@ void CWebServer::_ProcessURL(const ThreadData &Data)
 					Session ses;
 					ses.admin = true;
 					ses.startTime = CTime::GetCurrentTime();
-					ses.lSession = lSession = (long)(rand() >> 1);
+					ses.lSession = lSession = _NewSessionID(); // 97z
 					ses.lastcat = -thePrefs.GetCatFilter(0);
 					pThis->m_Params.Sessions.Add(ses);
 				}
@@ -437,7 +438,7 @@ void CWebServer::_ProcessURL(const ThreadData &Data)
 				Session ses;
 				ses.admin = false;
 				ses.startTime = CTime::GetCurrentTime();
-				ses.lSession = lSession = (long)(rand() >> 1);
+				ses.lSession = lSession = _NewSessionID(); // 97z
 				pThis->m_Params.Sessions.Add(ses);
 
 				SendMessage(theApp.emuledlg->m_hWnd, WEB_GUI_INTERACTION, WEBGUIIA_UPDATEMYINFO, 0);
@@ -462,7 +463,7 @@ void CWebServer::_ProcessURL(const ThreadData &Data)
 						pThis->m_Params.badlogins.RemoveAt(i);
 		}
 
-		sSession.Format(_T("%ld"), lSession);
+		sSession.Format(_T("%I64d"), lSession); // 97z
 		if (_ParseURL(Data.sURL, _T("w")) == _T("logout"))
 			_RemoveSession(Data, lSession);
 
@@ -674,14 +675,14 @@ CString CWebServer::_ParseURL(const CString &URL, const CString &fieldname)
 	return CString();
 }
 
-CString CWebServer::_GetHeader(const ThreadData &Data, long lSession)
+CString CWebServer::_GetHeader(const ThreadData &Data, LONGLONG lSession)
 {
 	const CWebServer *pThis = reinterpret_cast<CWebServer*>(Data.pThis);
 	if (pThis == NULL)
 		return CString();
 
 	CString sSession;
-	sSession.Format(_T("%ld"), lSession);
+	sSession.Format(_T("%I64d"), lSession); // 97z
 
 	CString Out(pThis->m_Templates.sHeader);
 	Out.Replace(_T("[CharSet]"), HTTPENCODING);
@@ -1371,7 +1372,7 @@ CString CWebServer::_GetTransferList(const ThreadData &Data)
 		return CString();
 
 	const CString &sSession(_ParseURL(Data.sURL, _T("ses")));
-	long lSession = _tstol(sSession);
+	LONGLONG lSession = _tstoi64(sSession); // 97z
 	bool bAdmin = _IsSessionAdmin(Data, lSession);
 
 	// cat
@@ -3488,7 +3489,22 @@ int CWebServer::_GzipCompress(Bytef *dest, uLongf *destLen, const Bytef *source,
 	return err;
 }
 
-bool CWebServer::_IsLoggedIn(const ThreadData &Data, long lSession)
+// 97z: whoever has the ID of a session has the session: it is all a request needs, from any
+// address. It was rand() >> 1, with rand() seeded with the time of the login in seconds, so it
+// had 16384 values, and a wrong ID did not count as a failed login: trying them all took
+// moments. It is now 63 bits from the system's cryptographic random generator, never 0.
+LONGLONG CWebServer::_NewSessionID()
+{
+	CryptoPP::AutoSeededRandomPool rng;
+	ULONGLONG uID;
+	do {
+		rng.GenerateBlock(reinterpret_cast<CryptoPP::byte*>(&uID), sizeof uID);
+		uID &= (ULONGLONG)LLONG_MAX;
+	} while (uID == 0);
+	return (LONGLONG)uID;
+}
+
+bool CWebServer::_IsLoggedIn(const ThreadData &Data, LONGLONG lSession)
 {
 	CWebServer *pThis = reinterpret_cast<CWebServer*>(Data.pThis);
 	if (pThis == NULL)
@@ -3517,7 +3533,7 @@ void CWebServer::_RemoveTimeOuts(const ThreadData &Data)
 		pThis->UpdateSessionCount();
 }
 
-bool CWebServer::_RemoveSession(const ThreadData &Data, long lSession)
+bool CWebServer::_RemoveSession(const ThreadData &Data, LONGLONG lSession)
 {
 	CWebServer *pThis = reinterpret_cast<CWebServer*>(Data.pThis);
 	if (pThis == NULL || lSession == 0)
@@ -3535,7 +3551,7 @@ bool CWebServer::_RemoveSession(const ThreadData &Data, long lSession)
 	return false;
 }
 
-void CWebServer::_LockSession(const ThreadData &Data, long lSession)
+void CWebServer::_LockSession(const ThreadData &Data, LONGLONG lSession)
 {
 	_RemoveSession(Data, lSession);
 
@@ -3544,7 +3560,7 @@ void CWebServer::_LockSession(const ThreadData &Data, long lSession)
 	Data.pSocket->SendContent(HTTPInit, Out);
 }
 
-Session CWebServer::_GetSessionByID(const ThreadData &Data, long sessionID)
+Session CWebServer::_GetSessionByID(const ThreadData &Data, LONGLONG sessionID)
 {
 	CWebServer *pThis = reinterpret_cast<CWebServer*>(Data.pThis);
 	if (pThis != NULL && sessionID != 0)
@@ -3555,7 +3571,7 @@ Session CWebServer::_GetSessionByID(const ThreadData &Data, long sessionID)
 	return Session{};
 }
 
-bool CWebServer::_IsSessionAdmin(const ThreadData &Data, long sessionID)
+bool CWebServer::_IsSessionAdmin(const ThreadData &Data, LONGLONG sessionID)
 {
 	CWebServer *pThis = reinterpret_cast<CWebServer*>(Data.pThis);
 	if (pThis != NULL && sessionID != 0)
@@ -3568,7 +3584,7 @@ bool CWebServer::_IsSessionAdmin(const ThreadData &Data, long sessionID)
 
 bool CWebServer::_IsSessionAdmin(const ThreadData &Data, const CString &strSsessionID)
 {
-	return _IsSessionAdmin(Data, _tstol(strSsessionID));
+	return _IsSessionAdmin(Data, _tstoi64(strSsessionID)); // 97z
 }
 
 CString CWebServer::_GetPermissionDenied()
@@ -4058,7 +4074,7 @@ CString CWebServer::_GetRemoteLinkAddedFailed(const ThreadData &Data)
 	return Out;
 }
 
-void CWebServer::_SetLastUserCat(const ThreadData &Data, long lSession, int cat)
+void CWebServer::_SetLastUserCat(const ThreadData &Data, LONGLONG lSession, int cat)
 {
 	CWebServer *pThis = reinterpret_cast<CWebServer*>(Data.pThis);
 	if (pThis == NULL)
@@ -4079,7 +4095,7 @@ void CWebServer::_SetLastUserCat(const ThreadData &Data, long lSession, int cat)
 		}
 }
 
-int CWebServer::_GetLastUserCat(const ThreadData &Data, long lSession)
+int CWebServer::_GetLastUserCat(const ThreadData &Data, LONGLONG lSession)
 {
 	CWebServer *pThis = reinterpret_cast<CWebServer*>(Data.pThis);
 	if (pThis == NULL)
