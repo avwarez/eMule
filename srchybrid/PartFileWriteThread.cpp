@@ -73,7 +73,14 @@ BOOL CPartFileWriteThread::GetNextCompletion(DWORD &dwWrite, DWORD &dwError, ULO
 {
 	pCurIO = NULL;
 	dwError = 0;
-	if (::GetQueuedCompletionStatus(m_hPort, &dwWrite, &completionKey, (LPOVERLAPPED*)&pCurIO, dwWait))
+	const BOOL bWritten = ::GetQueuedCompletionStatus(m_hPort, &dwWrite, &completionKey, (LPOVERLAPPED*)&pCurIO, dwWait);
+	if (pCurIO != NULL && pCurIO->pos == NULL) {
+		// 97zn: the packet of a write that failed at once, which was dealt with there (see m_listFailedIO)
+		pCurIO = NULL;
+		completionKey = WAKEUP;
+		return TRUE;
+	}
+	if (bWritten)
 		return TRUE;
 	dwError = ::GetLastError();
 	if (pCurIO != NULL) {
@@ -164,6 +171,7 @@ UINT CPartFileWriteThread::RunInternal()
 			if (completionKey != WAKEUP) //ignore wakeups
 				WriteCompletionRoutine(dwWrite, dwError, pCurIO);
 		} while (GetNextCompletion(dwWrite, dwError, completionKey, pCurIO, 0));
+		FreeFailedIO();
 
 		if (!completionKey) //thread termination
 			break;
@@ -181,9 +189,17 @@ UINT CPartFileWriteThread::RunInternal()
 
 	::CloseHandle(m_hPort);
 	m_hPort = 0;
+	FreeFailedIO();
 
 	m_eventThreadEnded.SetEvent();
 	return 0;
+}
+
+// 97zn: the port has been emptied, so no packet refers to these any more
+void CPartFileWriteThread::FreeFailedIO()
+{
+	while (!m_listFailedIO.IsEmpty())
+		delete m_listFailedIO.RemoveHead();
 }
 
 void CPartFileWriteThread::WriteBuffers()
@@ -207,12 +223,14 @@ void CPartFileWriteThread::WriteBuffers()
 			pOvWrite->pFile = pFile;
 			pOvWrite->pBuffer = pBuffer;
 			pOvWrite->dwStart = ::GetTickCount();
+			pOvWrite->pos = NULL;
 
 			static const BYTE zero = 0;
 			if (!::WriteFile(pFile->m_hWrite, pBuffer->data ? pBuffer->data : &zero, (DWORD)(pBuffer->end - pBuffer->start + 1), NULL, (LPOVERLAPPED)pOvWrite)) {
 				DWORD dwError = ::GetLastError();
 				if (dwError != ERROR_IO_PENDING) {
-					delete pOvWrite;
+					// 97zn: under Wine a write that fails at once is put on the port as well
+					m_listFailedIO.AddTail(pOvWrite);
 					theApp.QueueDebugLogLineEx(LOG_WARNING, _T("WriteBuffers error: %lu"), dwError);
 					FailWrite(item, dwError);
 					// 97q: closing the handle under the writes still going on would fail them too;

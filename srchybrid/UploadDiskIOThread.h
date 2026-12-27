@@ -32,7 +32,7 @@ struct OverlappedRead_Struct
 	uint64					uStartOffset;
 	uint64					uEndOffset;
 	BYTE					*pBuffer;
-	POSITION				pos;
+	POSITION				pos; // in m_listPendingIO, NULL if the read failed at once
 	ULONGLONG				ullStart; // 97p: when the read was started, in 100 ns without the time the PC slept (97zk)
 };
 
@@ -55,6 +55,7 @@ private:
 	UINT		RunInternal();
 	BOOL		GetNextCompletion(DWORD &dwRead, ULONG_PTR &completionKey, OverlappedRead_Struct *&pCurIO, DWORD dwWait);
 	void		ReportTroubledFile(const CKnownFile *pFile);
+	void		FreeFailedIO();
 
 	bool		AssociateFile(CKnownFile *pFile);
 	static bool ShouldCompressBasedOnFilename(const CString &strFileName);
@@ -66,6 +67,9 @@ private:
 
 	CEvent		m_eventThreadEnded;
 	CTypedPtrList<CPtrList, OverlappedRead_Struct*>	m_listPendingIO;
+	// 97zn: reads that failed at once. Windows sends no packet for them, Wine does, and the packet
+	// points to the structure: it is deleted only once the port has been emptied
+	CTypedPtrList<CPtrList, OverlappedRead_Struct*>	m_listFailedIO;
 	// 97p: files a read failed or was slow on, for LowerPriorityOfTroubledFiles()
 	CMap<CSKey, const CSKey&, bool, bool> m_mapTroubledFiles;
 	CCriticalSection m_csTroubledFiles;

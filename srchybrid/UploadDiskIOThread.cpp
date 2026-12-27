@@ -57,7 +57,14 @@ static char THIS_FILE[] = __FILE__;
 BOOL CUploadDiskIOThread::GetNextCompletion(DWORD &dwRead, ULONG_PTR &completionKey, OverlappedRead_Struct *&pCurIO, DWORD dwWait)
 {
 	pCurIO = NULL;
-	if (::GetQueuedCompletionStatus(m_hPort, &dwRead, &completionKey, (LPOVERLAPPED*)&pCurIO, dwWait))
+	const BOOL bRead = ::GetQueuedCompletionStatus(m_hPort, &dwRead, &completionKey, (LPOVERLAPPED*)&pCurIO, dwWait);
+	if (pCurIO != NULL && pCurIO->pos == NULL) {
+		// 97zn: the packet of a read that failed at once, which was dealt with there (see m_listFailedIO)
+		pCurIO = NULL;
+		completionKey = WAKEUP;
+		return TRUE;
+	}
+	if (bRead)
 		return TRUE;
 	const DWORD dwError = ::GetLastError();
 	if (pCurIO != NULL) {
@@ -182,6 +189,7 @@ UINT CUploadDiskIOThread::RunInternal()
 			if (completionKey != WAKEUP) //ignore wakeups
 				ReadCompletionRoutine(dwRead, pCurIO);
 		} while (GetNextCompletion(dwRead, completionKey, pCurIO, 0));
+		FreeFailedIO();
 
 		if (!completionKey) //thread termination
 			break;
@@ -204,9 +212,17 @@ UINT CUploadDiskIOThread::RunInternal()
 
 	::CloseHandle(m_hPort);
 	m_hPort = 0;
+	FreeFailedIO();
 
 	m_eventThreadEnded.SetEvent();
 	return 0;
+}
+
+// 97zn: the port has been emptied, so no packet refers to these any more
+void CUploadDiskIOThread::FreeFailedIO()
+{
+	while (!m_listFailedIO.IsEmpty())
+		delete m_listFailedIO.RemoveHead();
 }
 
 bool CUploadDiskIOThread::AssociateFile(CKnownFile *pFile)
@@ -310,13 +326,15 @@ void CUploadDiskIOThread::StartCreateNextBlockPackage(UploadingToClient_Struct *
 			pOverlappedRead->uStartOffset = currentblock->StartOffset;
 			pOverlappedRead->uEndOffset = currentblock->EndOffset;
 			pOverlappedRead->pBuffer = new byte[(size_t)uTogo];
+			pOverlappedRead->pos = NULL;
 			VERIFY(::QueryUnbiasedInterruptTime(&pOverlappedRead->ullStart));
 
 			if (!::ReadFile(pFile->m_hRead, pOverlappedRead->pBuffer, (DWORD)uTogo, NULL, (LPOVERLAPPED)pOverlappedRead)) {
 				DWORD dwError = ::GetLastError();
 				if (dwError != ERROR_IO_PENDING) {
 					delete[] pOverlappedRead->pBuffer;
-					delete pOverlappedRead;
+					// 97zn: under Wine a read that fails at once is put on the port as well
+					m_listFailedIO.AddTail(pOverlappedRead);
 
 					if (dwError == ERROR_INVALID_USER_BUFFER || dwError == ERROR_NOT_ENOUGH_MEMORY || dwError == ERROR_NOT_ENOUGH_QUOTA) {
 						theApp.QueueDebugLogLineEx(LOG_WARNING, _T("ReadFile failed, possibly too many pending requests, trying again later"));
