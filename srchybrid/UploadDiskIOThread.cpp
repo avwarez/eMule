@@ -309,11 +309,10 @@ void CUploadDiskIOThread::StartCreateNextBlockPackage(UploadingToClient_Struct *
 				return;
 			}
 
-			CKnownFile *pFile = theApp.sharedfiles->GetFileByID(currentblock->FileID);
+			CFileDiskUse fileUse; // 97zza: for this pass only, a read that is started counts its own
+			CKnownFile *pFile = theApp.sharedfiles->GetFileByID(currentblock->FileID, fileUse);
 			if (pFile == NULL)
 				throwCStr(_T("CUploadDiskIOThread::StartCreateNextBlockPackage: shared file not found"));
-			CFileDiskUse fileUse; // 97zza: for this pass only, a read that is started counts its own
-			fileUse.Set(pFile);
 			if (pFile->bNoNewReads) //should be moving to incoming
 				return;
 

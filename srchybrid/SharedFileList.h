@@ -18,6 +18,7 @@
 #include "MapKey.h"
 #include "FileIdentifier.h"
 
+class CFileDiskUse;
 class CKnownFileList;
 class CServerConnect;
 class CPartFile;
@@ -77,6 +78,7 @@ public:
 	void	CopySharedFileMap(CKnownFilesMap &Files_Map);
 
 	CKnownFile*	GetFileByID(const uchar *hash) const;
+	CKnownFile*	GetFileByID(const uchar *hash, CFileDiskUse &rFileUse) const; // for the disk threads, see 97zza
 	CKnownFile*	GetFileByIdentifier(const CFileIdentifierBase &rFileIdent, bool bStrict = false) const;
 	CKnownFile*	GetFileByIndex(INT_PTR index) const; // slow
 	CKnownFile*	GetFileNext(POSITION &pos) const;
@@ -99,7 +101,7 @@ public:
 
 	bool	GetPopularityRank(const CKnownFile *pFile, uint32 &rnOutSession, uint32 &rnOutTotal) const;
 
-	CCriticalSection m_mutWriteList; // don't acquire other locks while having this one in the main thread or make sure deadlocks are impossible
+	mutable CCriticalSection m_mutWriteList; // don't acquire other locks while having this one in the main thread or make sure deadlocks are impossible
 	static uint8 GetRealPrio(uint8 in)				{ return (in < 4) ? in + 1 : 0; }
 	void	ResetPseudoDirNames()					{ m_mapPseudoDirNames.RemoveAll(); }
 

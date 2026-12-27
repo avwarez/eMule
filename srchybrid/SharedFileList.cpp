@@ -41,6 +41,8 @@
 #include "ImportParts.h"
 #include "MD5Sum.h"
 
+extern UINT g_uMainThreadId; // EmuleDlg.cpp
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -1099,11 +1101,25 @@ uint64 CSharedFileList::GetDatasize(uint64 &pbytesLargest) const
 CKnownFile* CSharedFileList::GetFileByID(const uchar *hash) const
 {
 	if (hash) {
+		// 97zzb: also called by the threads that hash files, which then only compare or test the result
+		CSingleLock listlock(&m_mutWriteList, GetCurrentThreadId() != g_uMainThreadId);
 		CKnownFile *found_file;
 		if (m_Files_map.Lookup(CCKey(hash), found_file))
 			return found_file;
 	}
 	return NULL;
+}
+
+// 97zzb: the use is counted before the lock is released, so that a file which the main thread
+// takes off the list right after this is not deleted under the caller
+CKnownFile* CSharedFileList::GetFileByID(const uchar *hash, CFileDiskUse &rFileUse) const
+{
+	CSingleLock listlock(&m_mutWriteList, TRUE);
+	CKnownFile *found_file = NULL;
+	if (hash == NULL || !m_Files_map.Lookup(CCKey(hash), found_file))
+		return NULL;
+	rFileUse.Set(found_file);
+	return found_file;
 }
 
 CKnownFile* CSharedFileList::GetFileByIdentifier(const CFileIdentifierBase &rFileIdent, bool bStrict) const
