@@ -363,6 +363,7 @@ private:
 	void	CharFillRange(LPCSTR p, uint32 start, uint32 end, char color) const;
 	void	AddToSharedFiles();
 	void	DeleteWrittenItem(const POSITION pos);
+	void	CheckFlushResult();
 	void	UpdateDownloadLimit(CUpDownClient *cur_src, uint32 factor);
 
 	static CBarShader s_LoadBar;

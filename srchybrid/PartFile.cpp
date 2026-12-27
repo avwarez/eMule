@@ -2185,6 +2185,25 @@ void CPartFile::UpdateDownloadLimit(CUpDownClient *cur_src, uint32 factor)
 		cur_src->socket->DisableDownloadLimit();
 }
 
+// 97q: takes the result of the periodic flush. A write the system took but could not put on the disk
+// is reported by it only, and only once; that data is lost by then, so the download is paused like
+// for a failed write.
+// 97zq: also called while the download is paused (see StopPausedFile()). Left for the first Process()
+// after the pause, an error of before it paused the downloads again as soon as they were resumed.
+void CPartFile::CheckFlushResult()
+{
+	DWORD dwError;
+	if (!CPartFileWriteThread::TakeFlushResult(m_uFlushJob, dwError))
+		return;
+	m_uFlushJob = 0;
+	if (dwError) {
+		LogError(LOG_STATUSBAR, _T("Download disk I/O: flushing \"%s\" to disk failed, error %lu - data received since the last flush may be lost")
+			, (LPCTSTR)GetFileName(), dwError);
+		if (!m_bPausedOnWriteError) // otherwise the user has been told already
+			FlushBuffersExceptionHandler(new CFileException(CFileException::OsErrorToException((LONG)dwError), (LONG)dwError, m_hpartfile.GetFilePath()));
+	}
+}
+
 uint32 CPartFile::Process(uint32 factor, UINT icounter)
 {
 	if (thePrefs.m_iDbgHeap >= 2)
@@ -2201,20 +2220,10 @@ uint32 CPartFile::Process(uint32 factor, UINT icounter)
 	if (m_nTotalBufferData > thePrefs.GetFileBufferSize() || curTick - m_nLastBufferFlushTime >= thePrefs.GetFileBufferTimeLimit())
 		FlushBuffer();
 	//If data keeps arriving, flush to disk sometimes for extra safety
-	// 97q: the flush runs on a pool thread (see CPartFileWriteThread::StartFlush()) and its result
-	// is taken here. A write the system took but could not put on the disk is reported by it only,
-	// and only once; that data is lost by then, so the download is paused like for a failed write.
-	if (m_uFlushJob) {
-		DWORD dwError;
-		if (CPartFileWriteThread::TakeFlushResult(m_uFlushJob, dwError)) {
-			m_uFlushJob = 0;
-			if (dwError) {
-				LogError(LOG_STATUSBAR, _T("Download disk I/O: flushing \"%s\" to disk failed, error %lu - data received since the last flush may be lost")
-					, (LPCTSTR)GetFileName(), dwError);
-				FlushBuffersExceptionHandler(new CFileException(CFileException::OsErrorToException((LONG)dwError), (LONG)dwError, m_hpartfile.GetFilePath()));
-			}
-		}
-	} else if (m_nFileFlushTime && (LONG)(curTick - m_nFileFlushTime) >= (LONG)SEC2MS(31) && m_hWrite != INVALID_HANDLE_VALUE) {
+	// 97q: the flush runs on a pool thread (see CPartFileWriteThread::StartFlush())
+	if (m_uFlushJob)
+		CheckFlushResult();
+	else if (m_nFileFlushTime && (LONG)(curTick - m_nFileFlushTime) >= (LONG)SEC2MS(31) && m_hWrite != INVALID_HANDLE_VALUE) {
 		m_nFileFlushTime = 0;
 		m_uFlushJob = CPartFileWriteThread::StartFlush(this);
 	}
@@ -3284,6 +3293,9 @@ void CPartFile::StopFile(bool bCancel, bool resort)
 
 void CPartFile::StopPausedFile()
 {
+	if (m_uFlushJob && inSet(GetStatus(), PS_PAUSED, PS_INSUFFICIENT))
+		CheckFlushResult();
+
 	//Once an hour, remove any sources for files which are no longer active downloads
 	if (inSet(GetStatus(), PS_PAUSED, PS_INSUFFICIENT, PS_ERROR) && !m_stopped && time(NULL) >= m_iLastPausePurge + HR2S(1))
 		StopFile();
