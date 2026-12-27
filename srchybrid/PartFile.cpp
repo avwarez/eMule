@@ -2949,7 +2949,12 @@ static bool IsVolumeWriteError(DWORD dwError);
 void CPartFile::PerformFileCompleteEnd(DWORD dwResult)
 {
 	if (m_dwFinalFlushError) { // 97q: see FlushBeforeFinalHash()
-		if (m_dwFinalFlushError == ERROR_DISK_FULL || m_dwFinalFlushError == ERROR_HANDLE_DISK_FULL || IsVolumeWriteError(m_dwFinalFlushError))
+		const bool bDiskFull = m_dwFinalFlushError == ERROR_DISK_FULL || m_dwFinalFlushError == ERROR_HANDLE_DISK_FULL;
+		// 97zc: with the disk space check on, a full disk is handled as for the other writes (see
+		// FlushBuffersExceptionHandler()): the downloads wait for space
+		if (bDiskFull && thePrefs.IsCheckDiskspaceEnabled())
+			theApp.downloadqueue->CheckDiskspace(thePrefs.GetMinFreeDiskSpace() == 0);
+		else if (bDiskFull || IsVolumeWriteError(m_dwFinalFlushError))
 			PauseDownloadsOnVolume();
 		m_dwFinalFlushError = 0;
 	}
