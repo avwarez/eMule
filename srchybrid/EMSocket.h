@@ -15,6 +15,7 @@
 //along with this program; if not, write to the Free Software
 //Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 #pragma once
+#include <atomic>
 #include "packets.h"
 #include "EncryptedStreamSocket.h"
 #include "ThrottledSocket.h" // ZZ:UploadBandWithThrottler (UDP)
@@ -144,9 +145,9 @@ private:
 	bool	m_currentPacket_is_controlpacket;
 	bool	m_currentPackageIsFromPartFile;
 	bool	m_bAccelerateUpload;
-	bool	m_bBusy;
+	std::atomic<bool> m_bBusy;	// 97zw: this and m_bPendingSendOv are read without sendLocker, see IsBusyQuickCheck()
 	bool	m_hasSent;
 	bool	m_bUseBigSendBuffers;
 	bool	m_bUseOverlappedSend;
-	bool	m_bPendingSendOv;
+	std::atomic<bool> m_bPendingSendOv;
 };
