@@ -68,8 +68,22 @@ void CWebSocket::OnRequestReceived(const char *pHeader, DWORD dwHeaderLen, const
 
 	if (filereq)
 		m_pParent->_ProcessFileReq(Data);
-	else
-		m_pParent->_ProcessURL(Data);
+	else {
+		// 97y: the page is built in the main thread, and whatever it sends is only queued; it
+		// goes out from here, in the connection's own thread, so that a connection that is slow
+		// or stuck can only hold up itself and never eMule
+		m_bQueueOnly = true;
+		m_pParent->ProcessURL(Data);
+		m_bQueueOnly = false;
+		CChunk *pChunk = m_pHead;
+		m_pHead = m_pTail = NULL;
+		while (pChunk) {
+			SendData(pChunk->m_pToSend, pChunk->m_dwSize);
+			CChunk *pNext = pChunk->m_pNext;
+			delete pChunk;
+			pChunk = pNext;
+		}
+	}
 
 	Disconnect();
 }
@@ -169,7 +183,8 @@ void CWebSocket::SendData(const void *pData, DWORD dwDataSize)
 		// goes to our tails below, for FD_WRITE in WebSocketAcceptedFunc(); after
 		// MBEDTLS_ERR_SSL_WANT_*, that rest has to be passed to mbedtls_ssl_write() again
 		// exactly as it is, and it is. Any other error ends the connection.
-		while (!m_pHead && dwDataSize && m_bValid) {
+		// 97y: not while the main thread builds a page: nothing goes to the network from there
+		while (!m_bQueueOnly && !m_pHead && dwDataSize && m_bValid) {
 			int nRes;
 			if (thePrefs.GetWebUseHttps()) {
 				nRes = mbedtls_ssl_write((mbedtls_ssl_context*)m_ssl, (unsigned char*)pData, dwDataSize);

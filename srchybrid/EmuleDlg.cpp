@@ -3333,6 +3333,9 @@ LRESULT CemuleDlg::OnWebGUIInteraction(WPARAM wParam, LPARAM lParam)
 		break;
 	case WEBGUIIA_KAD_RCFW:
 		Kademlia::CKademlia::RecheckFirewalled();
+		break;
+	case WEBGUIIA_PROCESSURL: // 97y
+		CWebServer::ProcessURLInMainThread(*reinterpret_cast<const ThreadData*>(lParam));
 	}
 
 	return 0;

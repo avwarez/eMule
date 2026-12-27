@@ -350,6 +350,26 @@ void CWebServer::_ConnectToServer(const CString &sIP, int nPort)
 		SendMessage(theApp.emuledlg->m_hWnd, WEB_GUI_INTERACTION, WEBGUIIA_CONNECTTOSERVER, (LPARAM)server);
 }
 
+// 97y: a page is built from eMule's lists and from the web interface's sessions. The main
+// thread changes those lists at any time, and each connection has a thread of its own, so
+// several pages used to be built at once, while the lists changed under them, with nothing
+// to keep them apart. The page is now built in the main thread, which the lists belong to,
+// as the web interface's commands already were. The main thread does no network work for
+// it: what the page sends is queued, and the connection's thread, which waits for the page,
+// sends it afterwards (CWebSocket::OnRequestReceived). Files served as they are still go
+// out from the connection's thread.
+void CWebServer::ProcessURL(const ThreadData &Data)
+{
+	if (theApp.emuledlg != NULL && ::IsWindow(theApp.emuledlg->m_hWnd))
+		::SendMessage(theApp.emuledlg->m_hWnd, WEB_GUI_INTERACTION, WEBGUIIA_PROCESSURL, (LPARAM)&Data);
+}
+
+void CWebServer::ProcessURLInMainThread(const ThreadData &Data)
+{
+	if (!theApp.IsClosing() && theApp.webserver != NULL && theApp.webserver->IsRunning())
+		_ProcessURL(Data);
+}
+
 void CWebServer::_ProcessURL(const ThreadData &Data)
 {
 	if (!theApp.IsRunning())
@@ -361,20 +381,13 @@ void CWebServer::_ProcessURL(const ThreadData &Data)
 
 	InitThreadLocale();
 
-	//(0.29b)//////////////////////////////////////////////////////////////////
-	// Here we are in real trouble! We are accessing the entire emule main thread
-	// data without any synchronization!! Either we use the message pump for m_pdlgEmule
-	// or use some hundreds of critical sections... For now, an exception handler
-	// should prevent the worst things.
-	//////////////////////////////////////////////////////////////////////////
 	(void)::CoInitialize(NULL);
 
 #ifndef _DEBUG
 	try {
 #endif
 		bool bUseGzip = thePrefs.GetWebUseGzip();
-
-		srand((unsigned)time(NULL));
+		// 97y: no srand() here any more: in the main thread it would reseed rand() on every page
 
 		uint32 myip = inet_addr(ipstrA(Data.inadr));
 
@@ -3714,9 +3727,9 @@ CString CWebServer::_GetSearch(const ThreadData &Data)
 		CString strResponse(_GetPlainResString(IDS_SW_SEARCHINGINFO));
 		try {
 			if (pParams->eType != SearchTypeKademlia) {
-				if (theApp.emuledlg->searchwnd->DoNewEd2kSearch(pParams))
-					::Sleep(SEC2MS(2));	// wait for some results to come in (thanks thread)
-				else {
+				// 97y: no waiting here for the first results any more: the page is built in the main
+				// thread now, which is the one they come in on, so they show on the next page
+				if (!theApp.emuledlg->searchwnd->DoNewEd2kSearch(pParams)) {
 					delete pParams;
 					pParams = NULL;
 					strResponse = _GetPlainResString(IDS_ERR_NOTCONNECTED);

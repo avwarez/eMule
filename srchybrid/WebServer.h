@@ -313,6 +313,8 @@ public:
 	bool ReloadTemplates();
 	INT_PTR GetSessionCount() const				{ return m_Params.Sessions.GetCount(); }
 	bool IsRunning() const						{ return m_bServerWorking; }
+	static void		ProcessURL(const ThreadData &Data);				// 97y: in a connection's thread
+	static void		ProcessURLInMainThread(const ThreadData &Data);	// 97y: in the main thread only
 protected:
 	//all static method names have an underscore prefix
 	static void		_ProcessURL(const ThreadData &Data);

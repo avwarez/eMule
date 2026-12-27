@@ -36,6 +36,7 @@ public:
 	bool m_bCanRecv;
 	bool m_bCanSend;
 	bool m_bValid;
+	bool m_bQueueOnly = false;	// 97y: while the main thread builds a page, what it sends is only queued
 
 	void OnReceived(const void *pData, DWORD dwSize, const in_addr inad); // must be implemented
 	void SendData(const void *pData, DWORD dwDataSize);
